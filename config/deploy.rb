@@ -37,5 +37,3 @@ set :default_env, { PATH: "/package/host/localhost/nodejs-9/bin:/package/host/lo
 set :keep_releases, 20
 
 set :whenever_identifier, ->{ "#{fetch(:application)}_#{fetch(:stage)}" }
-
-set :puma_init_active_record, true

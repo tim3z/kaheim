@@ -8,13 +8,14 @@ gem 'base64'
 gem 'bigdecimal'
 gem 'csv'
 gem 'drb'
+gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 7.0.10'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
-gem 'puma', '~> 3.0'
+gem 'puma', '~> 8.2'
 gem 'bootsnap', '~> 1.4'
 # Use Uglifier as compressor for JavaScript assets
 gem 'uglifier', '>= 1.3.0'
@@ -53,7 +54,6 @@ group :development do
   gem 'capistrano', '~> 3.11'
   gem 'capistrano-rails', '~> 1.4'
   gem 'capistrano-bundler', '~> 2.2'
-  gem 'capistrano3-puma', '~> 3.1'
 end
 
 # Use debugger
