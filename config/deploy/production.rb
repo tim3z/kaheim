@@ -1,3 +1,8 @@
+# Limit concurrent native builds on Uberspace and log installation progress.
+set :bundle_jobs, 1
+set :bundle_env_variables, { MAKEFLAGS: "-j1" }
+set :bundle_flags, nil
+
 # Simple Role Syntax
 # ==================
 # Supports bulk-adding hosts to roles, the primary server in each group
