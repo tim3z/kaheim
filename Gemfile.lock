@@ -80,11 +80,13 @@ GEM
       ruby2_keywords (>= 0.0.2)
     autoprefixer-rails (10.4.16.0)
       execjs (~> 2)
+    base64 (0.2.0)
     bcrypt (3.1.20)
     better_errors (2.10.1)
       erubi (>= 1.0.0)
       rack (>= 0.9.0)
       rouge (>= 1.0.0)
+    bigdecimal (3.1.9)
     binding_of_caller (1.0.0)
       debug_inspector (>= 0.0.1)
     bootsnap (1.17.0)
@@ -132,6 +134,7 @@ GEM
     concurrent-ruby (1.2.2)
     connection_pool (2.4.1)
     crass (1.0.6)
+    csv (3.3.2)
     date (3.3.4)
     debug_inspector (1.1.0)
     devise (4.9.3)
@@ -146,6 +149,7 @@ GEM
     dotenv-rails (2.8.1)
       dotenv (= 2.8.1)
       railties (>= 3.2)
+    drb (2.2.1)
     erubi (1.12.0)
     exception_notification (4.5.0)
       actionmailer (>= 5.2, < 8)
@@ -219,6 +223,7 @@ GEM
     mini_portile2 (2.8.5)
     minitest (5.20.0)
     msgpack (1.7.2)
+    mutex_m (0.3.0)
     net-imap (0.4.7)
       date
       net-protocol
@@ -351,7 +356,9 @@ PLATFORMS
 DEPENDENCIES
   actionview-encoded_mail_to (~> 1.0)
   activeadmin (~> 2.6)
+  base64
   better_errors (~> 2.5)
+  bigdecimal
   binding_of_caller (~> 1.0)
   bootsnap (~> 1.4)
   bootstrap-datepicker-rails (~> 1.8)
@@ -364,9 +371,11 @@ DEPENDENCIES
   capybara (~> 3.31)
   chartkick (~> 3.0)
   coffee-rails (~> 5.0)
+  csv
   devise (~> 4.7)
   dkim (~> 1.0)
   dotenv-rails (~> 2.7)
+  drb
   exception_notification (~> 4.4)
   font-awesome-rails (~> 4.7)
   groupdate (~> 4.1)
@@ -377,6 +386,7 @@ DEPENDENCIES
   kaminari-i18n (~> 0.5)
   letter_opener (~> 1.7)
   listen (~> 3.1)
+  mutex_m
   net-smtp
   pg (~> 1.1)
   puma (~> 3.0)
@@ -394,7 +404,7 @@ DEPENDENCIES
   whenever (~> 0.10)
 
 RUBY VERSION
-   ruby 3.1.7p261
+   ruby 3.4.13p195
 
 BUNDLED WITH
    2.4.19

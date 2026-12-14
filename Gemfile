@@ -1,6 +1,13 @@
 source 'https://rubygems.org'
 
-ruby '3.1.7'
+ruby '3.4.13'
+
+# Ruby 3.4 bundled gems required by Rails and Minitest
+gem 'mutex_m'
+gem 'base64'
+gem 'bigdecimal'
+gem 'csv'
+gem 'drb'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 6.1.0'
