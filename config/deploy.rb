@@ -26,6 +26,8 @@ set :linked_files, %w{.env config/master.key}
 # Default value for linked_dirs is []
 set :linked_dirs, %w{log tmp/pids tmp/cache tmp/sockets vendor/bundle public/system}
 
+set :bundle_version, 4
+
 rubyversion = File.open('.ruby-version', &:readline).gsub(/\n/, '')
 # Default value for default_env is {}
 set :default_env, { PATH: "/package/host/localhost/nodejs-9/bin:/package/host/localhost/#{rubyversion}/bin:/package/host/localhost/gcc-4/bin:$PATH",

@@ -10,7 +10,7 @@ gem 'csv'
 gem 'drb'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.0.0'
+gem 'rails', '~> 7.0.10'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
@@ -52,7 +52,7 @@ group :development do
   # Use Capistrano for deployment
   gem 'capistrano', '~> 3.11'
   gem 'capistrano-rails', '~> 1.4'
-  gem 'capistrano-bundler', '~> 1.5'
+  gem 'capistrano-bundler', '~> 2.2'
   gem 'capistrano3-puma', '~> 3.1'
 end
 
