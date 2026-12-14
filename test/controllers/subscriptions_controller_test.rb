@@ -2,12 +2,19 @@ require 'test_helper'
 
 class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
+  test 'falls back to the home page for an external referrer' do
+    post subscriptions_create_path, params: { subscription: { offers: 'no' } },
+         headers: { 'HTTP_REFERER' => 'https://other.example/offers' }
+
+    assert_redirected_to root_path
+  end
+
   test 'subscribe offers with non user' do
     email_address = 'donald.duck@duckburg.com'
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
-      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.unconfirmed'), flash[:notice]
 
     confirm_email = ActionMailer::Base.deliveries.last
@@ -24,9 +31,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test 'subscribe offers with invalid email address' do
     email_address = 'donald.duck(at)duckburg.com'
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_match(/#{I18n.t('subscriptions.subscribe.error_save')}.*/, flash[:error])
 
     subscription = Subscription.find_by_email(email_address)
@@ -36,9 +43,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test 'do not create subscription if spam prevention is missing' do
     email_address = 'donald.duck@duckburg.com'
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true' }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true' }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
   end
 
   test 'confirm offer subscriber' do
@@ -80,9 +87,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test 'subscribe requests when offers already subscribed and confirmed' do
     subscriber = subscriptions(:offer_subscriber)
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, requests: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, requests: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.confirmed'), flash[:notice]
 
     subscribe_email = ActionMailer::Base.deliveries.last
@@ -99,9 +106,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     subscriber = subscriptions(:offer_subscriber_unconfirmed)
     assert_not subscriber.confirmed?
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, requests: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, requests: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.unconfirmed'), flash[:notice]
 
     subscribe_email = ActionMailer::Base.deliveries.last
@@ -117,9 +124,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
   test 'subscribe offers when requests already subscribed and confirmed' do
     subscriber = subscriptions(:request_subscriber)
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.confirmed'), flash[:notice]
 
     subscribe_email = ActionMailer::Base.deliveries.last
@@ -137,9 +144,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert subscriber.offers
     assert_not subscriber.requests
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.error_existing'), flash[:error]
 
     subscription = Subscription.find_by_email(subscriber.email)
@@ -152,9 +159,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert subscriber.offers
     assert subscriber.requests
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.error_existing'), flash[:error]
 
     subscription = Subscription.find_by_email(subscriber.email)
@@ -169,9 +176,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in(user)
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_nil flash[:error]
 
@@ -187,9 +194,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil subscription
 
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.unconfirmed'), flash[:notice]
 
     confirm_email = ActionMailer::Base.deliveries.last
@@ -210,9 +217,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in(user)
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.unconfirmed_user'), flash[:notice]
     assert_nil flash[:error]
 
@@ -229,9 +236,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in(user)
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.nothing_selected'), flash[:error]
 
     subscription = Subscription.find_by_email(user.email)
@@ -244,9 +251,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_nil subscription
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.nothing_selected'), flash[:error]
 
     subscription = Subscription.find_by_email(user.email)
@@ -259,9 +266,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert subscriber.requests
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: subscriber.email, offers: 'no', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.nothing_selected'), flash[:error]
 
     subscription = Subscription.find_by_email(subscriber.email)
@@ -277,9 +284,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
 
     sign_in(user)
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': 'localhost'}
+      post subscriptions_create_path, params: {subscription: { email: user.email, offers: 'true', no_spam: 1}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_equal I18n.t('subscriptions.subscribe.success.confirmed'), flash[:notice]
 
     subscription = Subscription.find_by_email(user.email)
@@ -299,9 +306,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true'}}, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true'}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_nil flash[:error]
 
@@ -318,9 +325,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_unsubscribe_user_path, params: {subscription: { requests: 'true'}}, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_unsubscribe_user_path, params: {subscription: { requests: 'true'}}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_nil flash[:error]
 
@@ -337,9 +344,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true' }}, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true' }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_nil flash[:error]
 
@@ -355,9 +362,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_unsubscribe_user_path, params: {subscription: { requests: 'true' }}, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_unsubscribe_user_path, params: {subscription: { requests: 'true' }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_nil flash[:error]
 
@@ -372,9 +379,9 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true' }}, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_unsubscribe_user_path, params: {subscription: { offers: 'true' }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to 'localhost'
+    assert_redirected_to offers_url
     assert_nil flash[:notice]
     assert_equal I18n.t('subscriptions.unsubscribe.not_subscribed'), flash[:error]
   end
@@ -387,7 +394,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     sign_in(user)
 
     assert_no_difference 'ActionMailer::Base.deliveries.size' do
-      delete subscriptions_destroy_path, params: {unsubscribe_token: subscription.unsubscribe_token, item_type: 'offers' }, headers: {'HTTP_REFERER': 'localhost'}
+      delete subscriptions_destroy_path, params: {unsubscribe_token: subscription.unsubscribe_token, item_type: 'offers' }, headers: {'HTTP_REFERER': offers_url}
     end
     assert_redirected_to root_path
     assert_nil flash[:error]

@@ -10,7 +10,8 @@ gem 'csv'
 gem 'drb'
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 6.1.0'
+gem 'rails', '~> 7.0.0'
+gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
 gem 'puma', '~> 3.0'
@@ -36,8 +37,9 @@ gem 'sdoc', '~> 1.0', group: :doc
 
 group :development do
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring', '~> 2.1'
+  gem 'spring', '~> 4.1'
   gem 'letter_opener', '~> 1.7'
+  gem 'nkf', require: false # Provides kconv for Letter Opener on Ruby 3.4
   gem 'better_errors', '~> 2.5'
   gem 'binding_of_caller', '~> 1.0'
   gem 'listen', '~> 3.1'
