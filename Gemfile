@@ -11,7 +11,7 @@ gem 'drb'
 gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 8.0.0'
+gem 'rails', '~> 8.1.0'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
@@ -81,10 +81,10 @@ gem 'rails_autolink', '~> 1.1'
 gem 'activeadmin', '~> 3.1'
 gem 'kaminari-i18n', '~> 0.5'
 # Authentication with Devise
-gem 'devise', '~> 4.7'
+gem 'devise', '~> 5.0', '>= 5.0.4'
 
 # static pages
-gem 'high_voltage', '~> 3.1'
+gem 'high_voltage', '~> 5.0'
 
 # cron scheduling
 gem 'whenever', '~> 0.10', require: false
