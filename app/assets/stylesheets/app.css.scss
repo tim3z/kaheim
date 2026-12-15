@@ -63,8 +63,17 @@ ul.nav li.language a {
   text-align: right;
 }
 
+.sort-divider::before {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #d0d0d0;
+}
+
+.sort-divider + .sort > .item:first-child {
+  border-top: 0;
+}
+
 #sort-button {
-  margin-bottom: 0.5rem;
   z-index: 100;
 }
 
