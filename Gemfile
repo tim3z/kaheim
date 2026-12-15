@@ -11,7 +11,7 @@ gem 'drb'
 gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.1.0'
+gem 'rails', '~> 7.2.0'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
@@ -99,8 +99,6 @@ end
 gem 'rack-attack', '~> 6.7.0'
 gem 'redis', '~> 5.0.7'
 
-# TODO: Remove this pin after upgrading to a Rails version that supports Minitest 6.
-gem 'minitest', '~> 5.0', require: false, group: :test
 gem 'simplecov', '~> 0.16.0', :require => false, :group => :test
 
 gem 'capybara', '~> 3.31'
