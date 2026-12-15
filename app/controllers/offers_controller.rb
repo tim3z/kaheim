@@ -50,7 +50,7 @@ class OffersController < ApplicationController
   end
 
   def update
-    if @offer.update(offer_params)
+    if @offer.update(offer_params.except(:email))
       redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), notice: tm('helpers.update_success', @offer)
     else
       render action: 'edit'

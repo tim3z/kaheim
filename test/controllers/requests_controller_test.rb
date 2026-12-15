@@ -2,6 +2,17 @@ require 'test_helper'
 
 class RequestsControllerTest < ActionDispatch::IntegrationTest
 
+  test 'editing a listing preserves the owner email' do
+    item = requests(:need_room)
+    original_email = item.email
+    patch request_url(item, token: item.owner_show_token),
+          params: { request: { title: 'Updated title', email: 'changed@example.org' } }
+
+    assert_response :redirect
+    assert_equal 'Updated title', item.reload.title
+    assert_equal original_email, item.email
+  end
+
   test 'should get index' do
     get requests_url
     assert_response :success

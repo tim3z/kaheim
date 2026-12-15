@@ -50,7 +50,7 @@ class RequestsController < ApplicationController
   end
 
   def update
-    if @request.update(request_params)
+    if @request.update(request_params.except(:email))
       redirect_to owner_show_request_path(@request, token: @request.owner_show_token), notice: tm('helpers.update_success', @request)
     else
       render action: 'edit'
