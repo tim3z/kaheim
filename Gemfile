@@ -11,7 +11,7 @@ gem 'drb'
 gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.2.0'
+gem 'rails', '~> 8.0.0'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server

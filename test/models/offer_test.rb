@@ -7,7 +7,7 @@ class OfferTest < ActiveSupport::TestCase
 
   test 'default_values work' do
     offer = Offer.new(default_values)
-    offer.save!
+    assert offer.save, offer.errors.full_messages.to_sentence
   end
 
   test 'must have title' do
