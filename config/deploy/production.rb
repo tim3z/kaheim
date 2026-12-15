@@ -1,3 +1,6 @@
+# Uberspace lacks glibc 2.28 required by the precompiled Nokogiri gem. (TODO remove after migration to U8)
+set :bundle_config, fetch(:bundle_config).merge(force_ruby_platform: true)
+
 # Limit concurrent native builds on Uberspace and log installation progress.
 set :bundle_jobs, 1
 set :bundle_env_variables, { MAKEFLAGS: "-j1" }
