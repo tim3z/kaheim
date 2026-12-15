@@ -41,7 +41,7 @@
     </div>
 
     <div class="inline-button answer">
-      <%= link_to request do %>
+      <%= link_to request_path(request, anchor: 'reply') do %>
         <%= t("helpers.answer") %>
       <% end %>
     </div>

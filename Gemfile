@@ -34,13 +34,16 @@ gem 'net-smtp'
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.9'
 
+group :development, :test do
+  gem 'debug', require: 'debug/prelude'
+  gem 'brakeman', require: false
+  gem 'bundler-audit', require: false
+end
+
 group :development do
-  # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
-  gem 'spring', '~> 4.1'
   gem 'letter_opener', '~> 1.7'
   gem 'nkf', require: false # Provides kconv for Letter Opener on Ruby 3.4
-  gem 'better_errors', '~> 2.5'
-  gem 'binding_of_caller', '~> 2.0'
+  gem 'web-console'
   gem 'listen', '~> 3.1'
 end
 
@@ -53,9 +56,6 @@ group :development do
   gem 'capistrano-rails', '~> 1.4'
   gem 'capistrano-bundler', '~> 2.2'
 end
-
-# Use debugger
-# gem 'debugger', group: [:development, :test]
 
 gem 'dartsass-sprockets', '~> 3.2'
 # Uberspace has glibc 2.17. Sass Embedded 1.100.0 requires glibc 2.18 on x86_64 Linux.
