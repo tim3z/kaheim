@@ -33,8 +33,6 @@ gem 'net-smtp'
 
 # Build JSON APIs with ease. Read more: https://github.com/rails/jbuilder
 gem 'jbuilder', '~> 2.9'
-# bundle exec rake doc:rails generates the API under doc/api.
-gem 'sdoc', '~> 1.0', group: :doc
 
 group :development do
   # Spring speeds up development by keeping your application running in the background. Read more: https://github.com/rails/spring
@@ -42,7 +40,7 @@ group :development do
   gem 'letter_opener', '~> 1.7'
   gem 'nkf', require: false # Provides kconv for Letter Opener on Ruby 3.4
   gem 'better_errors', '~> 2.5'
-  gem 'binding_of_caller', '~> 1.0'
+  gem 'binding_of_caller', '~> 2.0'
   gem 'listen', '~> 3.1'
 end
 
@@ -71,8 +69,8 @@ gem 'it'
 # cool js selects
 gem 'select2-rails', '~> 4.0'
 
-gem 'groupdate', '~> 4.1'
-gem 'chartkick', '~> 3.0'
+gem 'groupdate', '~> 6.8'
+gem 'chartkick', '~> 5.3', '>= 5.3.1'
 
 gem 'actionview-encoded_mail_to', '~> 1.0'
 gem 'rails_autolink', '~> 1.1'
@@ -87,19 +85,19 @@ gem 'devise', '~> 5.0', '>= 5.0.4'
 gem 'high_voltage', '~> 5.0'
 
 # cron scheduling
-gem 'whenever', '~> 0.10', require: false
+gem 'whenever', '~> 1.1', '>= 1.1.4', require: false
 
-gem 'dotenv-rails', '~> 2.7'
+gem 'dotenv', '~> 3.2'
 
 group :production do
   gem 'dkim', '~> 1.0'
-  gem 'exception_notification', '~> 4.4'
+  gem 'exception_notification', '~> 5.0', '>= 5.0.1'
 end
 
-gem 'rack-attack', '~> 6.7.0'
-gem 'redis', '~> 5.0.7'
+gem 'rack-attack', '~> 6.8'
+gem 'redis', '~> 6.1', '>= 6.1.1'
 
-gem 'simplecov', '~> 0.16.0', :require => false, :group => :test
+gem 'simplecov', '~> 1.3', '>= 1.3.2', require: false, group: :test
 
 gem 'capybara', '~> 3.31'
 gem 'selenium-webdriver', '~> 4.0', group: :test
