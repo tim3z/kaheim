@@ -99,7 +99,9 @@ end
 gem 'rack-attack', '~> 6.7.0'
 gem 'redis', '~> 5.0.7'
 
+# TODO: Remove this pin after upgrading to a Rails version that supports Minitest 6.
+gem 'minitest', '~> 5.0', require: false, group: :test
 gem 'simplecov', '~> 0.16.0', :require => false, :group => :test
 
 gem 'capybara', '~> 3.31'
-gem 'selenium-webdriver', '~> 3.142'
+gem 'selenium-webdriver', '~> 4.0', group: :test
