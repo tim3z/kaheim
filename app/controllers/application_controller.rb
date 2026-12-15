@@ -47,7 +47,7 @@ class ApplicationController < ActionController::Base
 
   def verify_captcha
     return false unless params[:stupid_captcha]
-    (params[:stupid_captcha].downcase.include?("jesus") || params[:stupid_captcha].downcase.include?("christ")) &&
+    (params[:stupid_captcha].downcase.include?("jesu") || params[:stupid_captcha].downcase.include?("christ")) &&
       params[:stupid_captcha].length < 20
   end
 
