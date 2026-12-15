@@ -1,4 +1,4 @@
-# Accept cookies issued with Rails 6.1 defaults until those sessions expire.
+# Accept signatures issued before the Rails 7 key derivation change.
 Rails.application.config.after_initialize do |app|
   dispatch = app.config.action_dispatch
   legacy_keys = ActiveSupport::KeyGenerator.new(
@@ -12,4 +12,7 @@ Rails.application.config.after_initialize do |app|
 
   dispatch.cookies_rotations.rotate :signed, signed_key
   dispatch.cookies_rotations.rotate :encrypted, encrypted_key
+
+  # Owner links use signed GlobalIDs and have no expiration date.
+  SignedGlobalID.verifier.rotate(legacy_keys.generate_key('signed_global_ids'))
 end
