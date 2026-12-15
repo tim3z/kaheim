@@ -1,16 +1,17 @@
-<%= custom_bootstrap_form_for(Subscription.new, as: :subscription, url: subscriptions_create_path, layout: :inline, html: {id: "new_subscription_#{item_type}"}) do |f| %>
+<%= bootstrap_form_for(Subscription.new, as: :subscription, url: subscriptions_create_path, html: {class: 'flex-nowrap', id: "new_subscription_#{item_type}"}) do |f| %>
   <%= f.hidden_field item_type, value: true %>
-  <div class="hidden">
+  <div class="d-none">
     <%= f.form_group :no_spam do %>
       <%= f.check_box :no_spam, class: "subscription-no-spam #{item_type}" %>
     <% end %>
   </div>
   <%= f.email_field :email,
+                    wrapper_class: 'subscription-email-field mb-0',
                     id: "subscription-email-#{item_type}",
                     placeholder: t('subscriptions.mail'),
                     hide_label: true,
                     class: "subscription-email #{item_type}",
                     data: { :"item-type" => item_type } %>
   <%= f.submit t('subscriptions.actions.subscribe'), class: "btn btn-primary #{item_type} subscription-submit-button", style: 'display: none' %>
-  <span class="btn btn-default subscription-toggle-button <%= item_type %>" data-item-type="<%= item_type %>"><%= t('helpers.links.back') %></span>
+  <button type="button" class="btn btn-outline-secondary subscription-toggle-button <%= item_type %>" data-item-type="<%= item_type %>"><%= t('helpers.links.back') %></button>
 <% end %>

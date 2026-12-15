@@ -4,7 +4,6 @@
     margin-left: auto;
     margin-right: auto;
     padding-top: 60px;
-    overflow:auto;
     min-height: 450px;
   }
 
@@ -20,7 +19,6 @@
 @media all and (max-width: 768px) {
   #main {
     padding-top: 60px;
-    overflow:auto;
     min-height: 475px;
   }
 
@@ -66,7 +64,7 @@ ul.nav li.language a {
 }
 
 #sort-button {
-  margin-bottom: -17px;
+  margin-bottom: 0.5rem;
   z-index: 100;
 }
 
@@ -143,11 +141,10 @@ div.js-content {
 }
 
 .welcome-list-header {
-  padding-left: 15px;
-  padding-right: 15px;
+  padding-inline: calc(var(--bs-gutter-x) * .5);
   padding-top: 80px;
   border-top: 1px solid #b6b6b6;
-  margin: 58px -15px 20px;
+  margin: 58px calc(var(--bs-gutter-x) * -.5) 20px;
 }
 
 #kaheim-features {

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="<%= I18n.locale %>">
 <head>
   <meta charset="utf-8">
   <title><%= (yield(:title) + ' - ' unless yield(:title).blank?).to_s + 'Kaheim' %></title>
@@ -9,70 +9,63 @@
   <%= csrf_meta_tags %>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
+<body data-locale="<%= I18n.locale %>">
 
 <div id="wrap">
-  <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation">
+  <nav class="navbar navbar-expand-md bg-dark fixed-top" data-bs-theme="dark">
     <div class="container-fluid">
-
-      <!-- Brand and toggle get grouped for better mobile display -->
-      <div class="navbar-header">
-        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#kaheim-navbar-collapse">
-          <span class="sr-only">Toggle navigation</span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-          <span class="icon-bar"></span>
-        </button>
-        <%= link_to root_path, class: 'navbar-brand' do %>
-          <%= image_tag 'banner-faecher.png', id: 'banner', alt: 'Kaheim' %>
-        <% end %>
-      </div>
+      <%= link_to root_path, class: 'navbar-brand' do %>
+        <%= image_tag 'banner-faecher.png', id: 'banner', alt: 'Kaheim' %>
+      <% end %>
+      <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#kaheim-navbar-collapse"
+              aria-controls="kaheim-navbar-collapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
       <div class="collapse navbar-collapse" id="kaheim-navbar-collapse">
 
-        <ul class="nav navbar-nav">
-          <div class="btn-group">
-            <%= link_to '/#offers', class: 'btn btn-default navbar-btn' do %>
-                <span class="badge badge-info"><%= (c = Offer.visible_for(current_user, Offer).count) > 0 ? c : '' %></span>
+        <ul class="navbar-nav gap-2 my-2 my-md-0">
+          <li class="nav-item">
+            <%= link_to '/#offers', class: 'btn btn-light' do %>
+                <span class="badge text-bg-secondary"><%= (c = Offer.visible_for(current_user, Offer).count) > 0 ? c : '' %></span>
                 <%= Offer.model_name.human count: c %>
             <% end %>
-          </div>
-          <div class="btn-group">
-            <%= link_to '/#requests', class: 'btn btn-default navbar-btn' do %>
-                <span class="badge badge-info"><%= (c = Request.visible_for(current_user, Request).count) > 0 ? c : '' %></span>
+          </li>
+          <li class="nav-item">
+            <%= link_to '/#requests', class: 'btn btn-light' do %>
+                <span class="badge text-bg-secondary"><%= (c = Request.visible_for(current_user, Request).count) > 0 ? c : '' %></span>
                 <%= Request.model_name.human count: c %>
             <% end %>
-          </div>
+          </li>
         </ul>
 
-        <ul class="nav navbar-nav navbar-right">
-          <li id="locale-selection" data-current-locale="<%= I18n.locale %>">
+        <ul class="navbar-nav ms-auto align-items-md-center">
+          <li class="nav-item">
             <% if I18n.locale == :de %>
-              <%= link_to url_for(locale: :en), class: 'locale_img' do %>
+              <%= link_to url_for(locale: :en), class: 'nav-link locale_img' do %>
                 <%= image_tag 'de.png', alt: t('helpers.switch_to_english') %>
               <% end %>
             <% else %>
-              <%= link_to url_for(locale: :de), class: 'locale_img' do %>
+              <%= link_to url_for(locale: :de), class: 'nav-link locale_img' do %>
                 <%= image_tag 'en.png', alt: t('helpers.switch_to_german') %>
               <% end %>
             <% end %>
           </li>
           <% if user_signed_in? %>
-            <li class="dropdown">
-              <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <li class="nav-item dropdown">
+              <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
                 <%= current_user.email %>
-                <b class="caret"></b>
               </a>
-              <ul class="dropdown-menu">
+              <ul class="dropdown-menu dropdown-menu-end">
                 <% if current_user.admin %>
-                  <li><%= link_to 'Admin', '/admin' %></li>
+                  <li><%= link_to 'Admin', '/admin', class: 'dropdown-item' %></li>
                 <% end %>
                 <li>
-                  <%= link_to t('helpers.links.edit_user'), edit_user_registration_path %>
+                  <%= link_to t('helpers.links.edit_user'), edit_user_registration_path, class: 'dropdown-item' %>
 
                 </li>
                 <li>
-                  <%= link_to t('helpers.links.sign_out'), destroy_user_session_path, method: :delete %>
+                  <%= link_to t('helpers.links.sign_out'), destroy_user_session_path, class: 'dropdown-item', method: :delete %>
                 </li>
               </ul>
             </li>
@@ -90,7 +83,7 @@
         <% { error: 'danger', alert: 'warning', notice: 'success', info: 'info' }.each do |k, v| %>
           <% if flash[k] %>
             <div class="alert alert-<%= v %> alert-dismissible" role="alert">
-              <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
               <div id="flash_<%= k %>">
                 <%= flash[k] %>
               </div>

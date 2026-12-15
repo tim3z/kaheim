@@ -12,7 +12,7 @@
   <%= f.password_field :current_password, class: 'text_field', hint: t('.we_need_your_current_password_to_confirm_your_changes', default: 'we need your current password to confirm your changes') %>
   <div class="form-actions">
     <%= f.submit t('.update', default: 'Update'), class: 'btn btn-primary' %>
-  <%= link_to t("helpers.links.back"), :back, class: 'btn btn-default' %>
+  <%= link_to t("helpers.links.back"), :back, class: 'btn btn-outline-secondary' %>
   </div>
 
 <% end %>

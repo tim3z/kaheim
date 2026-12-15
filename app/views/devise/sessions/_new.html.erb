@@ -1,4 +1,4 @@
-<%= custom_bootstrap_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+<%= bootstrap_form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
 
   <%= f.email_field :email,
                     placeholder: User.human_attribute_name(:email),

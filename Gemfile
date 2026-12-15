@@ -57,10 +57,10 @@ end
 # Use debugger
 # gem 'debugger', group: [:development, :test]
 
-gem 'bootstrap-sass', '~> 3.4'
-gem 'bootstrap_form', '~> 2.7'
+gem 'dartsass-sprockets', '~> 3.2'
+gem 'bootstrap', '~> 5.3.0'
+gem 'bootstrap_form', '~> 5.6'
 
-gem 'bootstrap-datepicker-rails', '~> 1.8'
 gem 'font-awesome-rails', '~> 4.7'
 
 # better links in locales yml.

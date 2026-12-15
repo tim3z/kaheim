@@ -54,11 +54,11 @@
   <% if @request.outdated? %>
     <%= link_to t('items.reactivate'), reactivate_path(@request.get_or_create_reactivator.token), class: 'btn btn-primary' %>
   <% end %>
-  <%= link_to t('helpers.links.edit'), edit_request_path(@request, token: params[:token]), class: 'btn btn-default' %>
+  <%= link_to t('helpers.links.edit'), edit_request_path(@request, token: params[:token]), class: 'btn btn-outline-secondary' %>
   <% if @request.is_public? %>
-    <%= link_to '<i class="fa fa-eye-slash"></i> '.html_safe + t('helpers.links.hide'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-default' %>
+    <%= link_to '<i class="fa fa-eye-slash"></i> '.html_safe + t('helpers.links.hide'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
   <% else %>
-    <%= link_to '<i class="fa fa-eye"></i> '.html_safe + t('helpers.links.make_public'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-default' %>
+    <%= link_to '<i class="fa fa-eye"></i> '.html_safe + t('helpers.links.make_public'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
   <% end %>
   <%= link_to t('helpers.links.destroy'),
               request_path(@request, token: params[:token]),

@@ -1,14 +1,16 @@
 <div class="header-message center">
   <div class='centered-content'>
-    <%= link_to image_tag('banner-faecher-inverted.png', alt: 'Kaheim', class: 'img-responsive banner-welcome'), page_path('kaheim'), title: t('helpers.kaheim') %>
+    <%= link_to image_tag('banner-faecher-inverted.png', alt: 'Kaheim', class: 'img-fluid d-block banner-welcome'), page_path('kaheim'), title: t('helpers.kaheim') %>
   </div>
-  <%= render 'welcome_message' %>
+  <div class="row">
+    <%= render 'welcome_message' %>
+  </div>
 </div>
 
-<div class="hidden">
-  <%= custom_bootstrap_form_for(Subscription.new, as: :subscription, url: subscriptions_create_path, layout: :inline, html: {id: "new_subscription_fake"}) do |f| %>
+<div class="d-none">
+  <%= bootstrap_form_for(Subscription.new, as: :subscription, url: subscriptions_create_path, layout: :inline, html: {id: "new_subscription_fake"}) do |f| %>
     <%= f.hidden_field 'spam', value: true %>
-    <div class="hidden">
+    <div class="d-none">
       <%= f.form_group :no_spam do %>
         <%= f.check_box :no_spam, class: "subscription-no-spam" %>
       <% end %>
@@ -26,7 +28,7 @@
 <%= render partial: 'shared/list_page_header', locals: { count: @offers.count, item: 'offer', header_class: 'welcome-list-header'} %>
 <% if @offers.count > 2 %>
   <div class="row">
-    <div class="dropdown pull-right" id="sort-button">
+    <div class="dropdown ms-auto w-auto" id="sort-button">
       <%= render 'shared/sort_menu' %>
     </div>
   </div>

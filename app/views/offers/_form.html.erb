@@ -2,9 +2,8 @@
   <div class="row">
     <div class="col-md-12">
       <%= f.text_area :title,
-                      input_group_wrapper_class: 'input-group-lg title-group',
-                      wrapper_class: 'title',
-                      class: 'short-description',
+                      wrapper_class: 'title mb-3',
+                      class: 'short-description', maxlength: 140,
                       append: (@offer.title ? 140 - @offer.title.length : 140).to_s,
                       placeholder: tm('items.placeholder.title', Offer),
                       hide_label: true %>
@@ -14,55 +13,55 @@
   <hr/>
 
   <div class="row">
-    <div class="col-md-8">
-      <%= f.text_area :description, wrapper_class: 'description', hide_label: true, placeholder: t('items.placeholder.description'), help: ('<span class="warning"><i class="fa fa-shield"></i> ' + tm('privacy.warning', Offer, count: 2) + '</span>').html_safe %>
+    <div class="col-md-8 d-md-flex">
+      <%= f.text_area :description, wrapper_class: 'description d-md-flex flex-md-column',
+                      hide_label: true, class: 'flex-md-grow-1',
+                      aria: { describedby: 'offer-description-help' },
+                      placeholder: t('items.placeholder.description') %>
+    </div>
+    <div class="col-md-8 order-md-last">
+      <small id="offer-description-help" class="form-text text-muted">
+        <span class="warning"><i class="fa fa-shield"></i> <%= tm('privacy.warning', Offer, count: 2) %></span>
+      </small>
     </div>
 
     <div class="col-md-4">
       <div class="info">
-        <div class="btn-group input-group input-group-sm gender">
-          <span class="input-group-addon"><%= t('offers.help.gender_selection') %></span>
+        <div class="input-group gender">
+          <span class="input-group-text"><%= t('offers.help.gender_selection') %></span>
           <%= gender_select @offer.gender %>
           <%= f.hidden_field :gender %>
         </div>
 
         <%= f.text_field :rent,
                          placeholder: t('activerecord.attributes.offer.rent'),
-                         wrapper_class: 'rent',
-                         input_group_wrapper_class: 'input-group-sm',
+                         wrapper_class: 'rent mb-3',
                          prepend: '<i class="fa fa-eur"></i>'.html_safe,
                          hide_label: true %>
         <%= f.text_field :size,
                          placeholder: t('activerecord.attributes.offer.size'),
-                         wrapper_class: 'size',
-                         input_group_wrapper_class: 'input-group-sm',
+                         wrapper_class: 'size mb-3',
                          prepend: 'm²',
                          hide_label: true %>
       </div>
 
       <div class="date">
-        <%= f.localized_text_field :from_date,
-                                   'data-behaviour' => 'datepicker',
-                                   input_group_wrapper_class: 'input-group-sm',
-                                   prepend: t('activerecord.attributes.offer.from_date'),
-                                   hide_label: true %>
-        <%= f.localized_text_field :to_date,
-                                   'data-behaviour' => 'datepicker',
-                                   input_group_wrapper_class: 'input-group-sm',
-                                   prepend: t('activerecord.attributes.offer.to_date'),
-                                   placeholder: t('items.placeholder.temporal'),
-                                   hide_label: true %>
+        <%= f.text_field :from_date, value: (l(f.object.from_date) if f.object.from_date),
+                         prepend: t('activerecord.attributes.offer.from_date'), hide_label: true,
+                         data: { behaviour: 'datepicker' }, autocomplete: 'off' %>
+        <%= f.text_field :to_date, value: (l(f.object.to_date) if f.object.to_date),
+                         prepend: t('activerecord.attributes.offer.to_date'), hide_label: true,
+                         data: { behaviour: 'datepicker' }, autocomplete: 'off',
+                         help: t('items.placeholder.temporal') %>
       </div>
 
       <div class="location">
         <%= f.text_field :street,
                          hide_label: true,
-                         placeholder: t('activerecord.attributes.offer.street'),
-                         class: 'input-sm' %>
+                         placeholder: t('activerecord.attributes.offer.street') %>
         <%= f.text_field :zip_code,
                          hide_label: true,
-                         placeholder: t('activerecord.attributes.offer.zip_code'),
-                         class: 'input-sm' %>
+                         placeholder: t('activerecord.attributes.offer.zip_code') %>
         <%= f.select :district,
                      grouped_options_for_select([["Der Westen", [
                          "Daxlanden",
@@ -102,8 +101,9 @@
                                                  ]]], @offer.district),
                      {placeholder: t('activerecord.attributes.offer.district'),
                       hide_label: true,
+                      wrapper_class: 'mb-0 d-flex flex-column',
                       include_blank: true},
-                     class: 'input-sm select2',
+                     class: 'select2',
                      'data-placeholder' => t('activerecord.attributes.offer.district') %>
       </div>
     </div>
@@ -143,7 +143,7 @@
     <div class="col-md-12">
       <div class="form-actions">
         <%= f.submit nil, class: 'btn btn-primary' %>
-        <%= link_to t('helpers.links.cancel'), offers_path, class: 'btn btn-default' %>
+        <%= link_to t('helpers.links.cancel'), offers_path, class: 'btn btn-outline-secondary' %>
       </div>
     </div>
   </div>

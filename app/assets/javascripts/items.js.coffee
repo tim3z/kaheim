@@ -4,8 +4,7 @@ $(document).on 'click', '.toggle-collapse', ->
   $(this).parents('.item').find('div.short.transition, div.long.transition').slideToggle(300)
 
 $(document).on 'click', '.gender-select-item', (event) ->
-  $('#gender-select-button').html($(this).html())
-  $('#gender-select-button').append(" <span class='caret'></span>")
+  $('#gender-select-button').html($(this).find('.gender-label').html())
   $('#request_gender').val($(this).data('gender'))
   $('#offer_gender').val($(this).data('gender'))
   event.preventDefault()
@@ -17,27 +16,36 @@ $(document).on 'click', '.sort-trigger', (event) ->
   event.preventDefault()
 
 document.addEventListener "turbolinks:load", ->
-  set_short_description_length_indicator = ->
-    if (140 - $('.short-description').val().length) >= 0
-      $('.short-description').next().html(140 - $('.short-description').val().length)
-    else
-      $('.short-description').val($('.short-description').val().substr(0, 140))
-      $('.short-description').next().html(140)
+  $('.short-description').on('input', ->
+    $(this).siblings('.input-group-text').text(140 - this.value.length)
+  ).trigger('input')
 
-  # short description sign counter
-  $('.short-description').keyup(set_short_description_length_indicator)
+  locale = document.body.dataset.locale
+  $('[data-behaviour~=datepicker]').each ->
+    input = this
+    date = if locale == 'de' then input.value.split('.').reverse().join('-') else input.value
+    options =
+      inputMode: true
+      locale: locale
+      enableDateToggle: false
+      onChangeToInput: (calendar) ->
+        selected = calendar.context.selectedDates[0]
+        return unless selected
+        input.value = if locale == 'de' then selected.split('-').reverse().join('.') else selected
+        $(input).trigger('change')
+        calendar.hide()
 
-  if ($('.short-description').length > 0)
-    set_short_description_length_indicator()
+    if /^\d{4}-\d{2}-\d{2}$/.test(date)
+      options.selectedDates = [date]
+      options.selectedYear = Number(date.slice(0, 4))
+      options.selectedMonth = Number(date.slice(5, 7)) - 1
 
-
-  $('[data-behaviour~=datepicker]').datepicker
-    autoclose: true,
-    format: if $('#locale-selection').data('current-locale') == 'en' then "yyyy-mm-dd" else "dd.mm.yyyy",
-    language: if $('#locale-selection').data('current-locale') == 'en' then 'en' else 'de'
+    calendar = new VanillaCalendarPro.Calendar(input, options)
+    calendar.init()
+    $(input).data('calendar', calendar)
 
   # district select
-  $('select.select2').select2(allowClear: true)
+  $('select.select2').select2(allowClear: true, width: '100%')
 
   $('.request-edit-link').each ->
     item_id = $(this).data('id')
@@ -49,6 +57,11 @@ document.addEventListener "turbolinks:load", ->
       inline_button.on 'click', (event) ->
         Turbolinks.visit("/#{item_type}s/#{item_id}/owner_show?token=#{token}")
 
+
+document.addEventListener "turbolinks:before-cache", ->
+  $('[data-behaviour~=datepicker]').each ->
+    $(this).data('calendar')?.destroy()
+  $('select.select2-hidden-accessible').select2('destroy')
 
 @store_owner_token = (item_id, item_type) ->
   urlParams = new URLSearchParams(window.location.search)

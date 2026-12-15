@@ -1,9 +1,9 @@
 module ItemsHelper
   def badges_for item
     result = ''
-    result << content_tag(:span, t('helpers.hidden'), class: 'label label-default') << ' ' unless item.is_public?
-    result << content_tag(:span, t('items.outdated'), class: 'label label-danger') << ' ' if item.outdated?
-    result << content_tag(:span, t('items.unconfirmed'), class: 'label label-danger') << ' ' unless item.email_confirmed_at
+    result << content_tag(:span, t('helpers.hidden'), class: 'badge text-bg-secondary') << ' ' unless item.is_public?
+    result << content_tag(:span, t('items.outdated'), class: 'badge text-bg-danger') << ' ' if item.outdated?
+    result << content_tag(:span, t('items.unconfirmed'), class: 'badge text-bg-danger') << ' ' unless item.email_confirmed_at
     result.html_safe
   end
 
@@ -19,14 +19,13 @@ module ItemsHelper
   end
 
   def gender_select value
-    content_tag(:button, id: 'gender-select-button', type: 'button', class: 'btn btn-default dropdown-toggle', 'data-toggle' => 'dropdown') do
-      gender_icon(value) << ' ' <<
-      content_tag(:span, '', class: 'caret')
+    content_tag(:button, id: 'gender-select-button', type: 'button', class: 'btn btn-outline-secondary border dropdown-toggle', 'data-bs-toggle' => 'dropdown', 'aria-expanded' => 'false') do
+      gender_icon(value)
     end <<
     content_tag(:ul, class: 'dropdown-menu dropdown-menu-auto', role: 'menu', 'data-no-turbolink' => true) do
       %w(female male dontcare).map do |gender|
         content_tag(:li, class: 'gender-select-item', 'data-gender' => gender) do
-          link_to '#' do
+          link_to '#', class: 'dropdown-item' do
             content_tag :span, class: 'gender-label' do
               gender_icon gender
             end

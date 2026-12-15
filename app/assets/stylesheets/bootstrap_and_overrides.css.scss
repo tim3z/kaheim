@@ -1,76 +1,38 @@
-@import "bootstrap-sprockets";
-@import "bootstrap";
-
-.dropdown-menu {
-  min-width: 0;
-}
-
-.nav {
-  .nav-with-note {
-    a {
-      display: inline-block;
-    }
-  }
-}
+@use "bootstrap";
 
 textarea.form-control {
   height: 250px;
 }
 
-select {
-  width: auto;
-}
-
-.radio {
-  display: inline-block;
-}
-
 .page-header {
-  margin-top: 30px;
-  border-bottom: none;
+  margin: 30px 0 20px;
 }
 
 .list-header {
-  padding-bottom: (($line-height-computed / 2) - 1);
+  padding-bottom: 9px;
+
+  .subscription-toggle,
+  .right,
+  form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
 
   .subscription-toggle {
-    /* sort-dropdown alignment and positioning */
-    div {
-      ul {
-        top: 35px;
-        z-index: 100;
-      }
-    }
+    justify-content: space-between;
+  }
 
-    /* headline text */
-    span.left {
-      font-size: 36px;
-      left: 0;
-    }
+  .left {
+    font-size: 2rem;
+  }
 
-    /* buttons and fields */
-    div.right {
-      margin-top: 9px;
-      right: 0;
-      float: right;
+  .subscription-email-field {
+    min-width: 0;
+  }
 
-      /* subscribe button if user is not logged in, aswell as back button of the form */
-      .subscription-toggle-button {
-        width: 103px;
-      }
-
-      .subscription-email {
-        width: 275px;
-        float: left;
-        margin-left: 0;
-      }
-
-      /* subscribe/unsubscribe button if user is logged in */
-      form.one-button-form {
-        float: right;
-        width: 103px;
-        margin-left: 4px;
-      }
-    }
+  .right, form {
+    max-width: 100%;
   }
 }

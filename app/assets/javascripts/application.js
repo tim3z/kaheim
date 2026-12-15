@@ -14,9 +14,9 @@
 //= require jquery_ujs
 //= require turbolinks
 //= require_tree .
-//= require bootstrap-sprockets
-//= require bootstrap-datepicker/core
-//= require bootstrap-datepicker/locales/bootstrap-datepicker.de.js
+//= require popper
+//= require bootstrap
+//= require vanilla-calendar-pro
 //= require select2
 //= require jquery.tinysort
 //= require Chart.bundle

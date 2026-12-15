@@ -4,7 +4,7 @@
   <h1>
     <%=t '.title', name: @request.owner_name %>
     <% if current_user&.admin? %>
-      <%= link_to @request.blocked? ? 'Freischalten' : 'Sperren', @request.blocked? ? unblock_admin_request_path(@request) : block_admin_request_path(@request), method: :put, class: 'btn btn-default' %>
+      <%= link_to @request.blocked? ? 'Freischalten' : 'Sperren', @request.blocked? ? unblock_admin_request_path(@request) : block_admin_request_path(@request), method: :put, class: 'btn btn-outline-secondary' %>
     <% end %>
   </h1>
 </div>
@@ -62,5 +62,5 @@
 <hr />
 
 <div class="form-actions">
-  <%= link_to t('helpers.links.back'), requests_path, class: 'btn btn-default'  %>
+  <%= link_to t('helpers.links.back'), requests_path, class: 'btn btn-outline-secondary'  %>
 </div>

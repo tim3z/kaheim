@@ -4,7 +4,7 @@
   <h1>
     <%=t '.title', name: @offer.owner_name %>
     <% if current_user&.admin? %>
-      <%= link_to @offer.blocked? ? 'Freischalten' : 'Sperren', @offer.blocked? ? unblock_admin_offer_path(@offer) : block_admin_offer_path(@offer), method: :put, class: 'btn btn-default' %>
+      <%= link_to @offer.blocked? ? 'Freischalten' : 'Sperren', @offer.blocked? ? unblock_admin_offer_path(@offer) : block_admin_offer_path(@offer), method: :put, class: 'btn btn-outline-secondary' %>
     <% end %>
   </h1>
 </div>
@@ -84,5 +84,5 @@
 <hr />
 
 <div class="form-actions">
-  <%= link_to t('helpers.links.back'), offers_path, class: 'btn btn-default' %>
+  <%= link_to t('helpers.links.back'), offers_path, class: 'btn btn-outline-secondary' %>
 </div>

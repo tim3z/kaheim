@@ -14,9 +14,9 @@
       font-size: 16pt;
       a {
         color: #333;
+        text-decoration: none;
       }
       a:hover {
-        text-decoration: none;
         color: #222;
       }
     }
@@ -103,7 +103,7 @@
     .contact span, .request-edit-link span {
       color: #333;
 
-      &.label {
+      &.badge {
         color: #fff;
       }
     }
@@ -128,7 +128,7 @@
     span {
       color: #bbb;
 
-      &.label {
+      &.badge {
         color: #fff;
       }
     }
