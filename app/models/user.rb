@@ -13,6 +13,14 @@ class User < ApplicationRecord
   scope :locked, -> { where(unlocked: false) }
   scope :confirmed, -> { where.not(confirmed_at: nil) }
 
+  def self.ransackable_attributes(_auth_object = nil)
+    %w[email]
+  end
+
+  def self.ransackable_associations(_auth_object = nil)
+    []
+  end
+
   def unlock!
     update!(unlocked: true)
   end

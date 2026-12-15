@@ -11,7 +11,7 @@ gem 'drb'
 gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
-gem 'rails', '~> 7.0.10'
+gem 'rails', '~> 7.1.0'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
 # Use Puma as the app server
@@ -78,7 +78,7 @@ gem 'actionview-encoded_mail_to', '~> 1.0'
 gem 'rails_autolink', '~> 1.1'
 
 # admin stuff
-gem 'activeadmin', '~> 2.6'
+gem 'activeadmin', '~> 3.1'
 gem 'kaminari-i18n', '~> 0.5'
 # Authentication with Devise
 gem 'devise', '~> 4.7'

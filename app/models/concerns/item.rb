@@ -19,6 +19,15 @@ module Item
   end
 
   module ClassMethods
+    def ransackable_attributes(_auth_object = nil)
+      %w[title description from_date to_date gender is_public owner_name email
+         blocked email_confirmed_at created_at updated_at]
+    end
+
+    def ransackable_associations(_auth_object = nil)
+      []
+    end
+
     def outdating_date
       31.days.ago
     end
