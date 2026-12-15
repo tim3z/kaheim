@@ -58,6 +58,8 @@ end
 # gem 'debugger', group: [:development, :test]
 
 gem 'dartsass-sprockets', '~> 3.2'
+# Uberspace has glibc 2.17. Sass Embedded 1.100.0 requires glibc 2.18 on x86_64 Linux.
+gem 'sass-embedded', '1.99.0'
 gem 'bootstrap', '~> 5.3.0'
 gem 'bootstrap_form', '~> 5.6'
 
