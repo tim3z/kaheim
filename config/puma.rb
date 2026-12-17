@@ -42,3 +42,6 @@ preload_app!
 
 # Allow puma to be restarted by `rails restart` command.
 plugin :tmp_restart
+
+# Run the worker and recurring scheduler alongside the production web server.
+plugin :solid_queue if ENV["RAILS_ENV"] == "production"

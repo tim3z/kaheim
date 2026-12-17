@@ -13,13 +13,7 @@ class RequestsController < ApplicationController
   end
 
   def owner_show
-    unless @request.email_confirmed?
-      @request.confirm_email!
-
-      Subscription.requests.confirmed.each do |subscriber|
-        SubscriptionMailer.new_item_notification(@request, subscriber).deliver_now
-      end
-
+    if @request.confirm_and_notify_subscribers!
       flash.now[:notice] = tm('helpers.email_verified', @request)
     end
 

@@ -8,6 +8,9 @@ Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
   config.cache_classes = false
 
+  # Rails revalidates every foreign key by writing to pg_constraint, which the test role cannot do.
+  config.active_record.verify_foreign_keys_for_fixtures = false
+
   # Do not eager load code on boot. This avoids loading your whole application
   # just for the purpose of running a single test. If you are using a tool that
   # preloads Rails for running tests, you may have to set it to true.

@@ -14,6 +14,7 @@ gem 'ostruct', require: false
 gem 'rails', '~> 8.1.0'
 gem 'sprockets-rails'
 gem 'pg', '~> 1.1'
+gem 'solid_queue', '~> 1.7'
 # Use Puma as the app server
 gem 'puma', '~> 8.2'
 gem 'bootsnap', '~> 1.4'
@@ -76,9 +77,6 @@ gem 'devise', '~> 5.0', '>= 5.0.4'
 
 # static pages
 gem 'high_voltage', '~> 5.0'
-
-# cron scheduling
-gem 'whenever', '~> 1.1', '>= 1.1.4', require: false
 
 gem 'dotenv', '~> 3.2'
 

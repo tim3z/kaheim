@@ -1,6 +1,7 @@
 require 'test_helper'
 
 class OffersControllerTest < ActionDispatch::IntegrationTest
+  include ActiveJob::TestHelper
 
   test 'invalid offer returns the form to Turbo' do
     post offers_path, params: { offer: { title: 'Incomplete listing' } },
@@ -33,8 +34,14 @@ class OffersControllerTest < ActionDispatch::IntegrationTest
     assert_not offer.email_confirmed?
     num_subscribers = Subscription.offers.confirmed.count
     assert num_subscribers > 0
-    assert_difference 'ActionMailer::Base.deliveries.size', +num_subscribers do
+    assert_enqueued_jobs num_subscribers, only: NotifySubscriberJob do
       get owner_show_offer_url(offer, token: offer.owner_show_token)
+    end
+    assert_no_enqueued_jobs only: NotifySubscriberJob do
+      get owner_show_offer_url(offer, token: offer.owner_show_token)
+    end
+    assert_difference 'ActionMailer::Base.deliveries.size', num_subscribers do
+      perform_enqueued_jobs only: NotifySubscriberJob
     end
     assert offer.reload.email_confirmed?
   end

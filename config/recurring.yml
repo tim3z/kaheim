@@ -1,0 +1,10 @@
+production:
+  handle_obsolete:
+    class: HandleObsoleteJob
+    schedule: "30 0 * * * Europe/Berlin"
+  create_history_item:
+    class: CreateHistoryItemJob
+    schedule: "3 3 * * * Europe/Berlin"
+  clear_finished_jobs:
+    command: "SolidQueue::Job.clear_finished_in_batches(sleep_between_batches: 0.3)"
+    schedule: every hour at minute 12

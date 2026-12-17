@@ -61,6 +61,21 @@ module Item
     update!(email_confirmed_at: Time.now)
   end
 
+  def confirm_and_notify_subscribers!
+    with_lock do
+      next false if email_confirmed?
+
+      confirm_email!
+      if is_public? && visible?
+        subscribers = is_a?(Offer) ? Subscription.offers : Subscription.requests
+        subscribers.confirmed.find_each do |subscriber|
+          NotifySubscriberJob.perform_later(self, subscriber)
+        end
+      end
+      true
+    end
+  end
+
   def get_or_create_reactivator
     return item_reactivator if item_reactivator
     ItemReactivator.create! item: self

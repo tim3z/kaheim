@@ -35,5 +35,3 @@ set :default_env, { PATH: "/package/host/localhost/nodejs-9/bin:/package/host/lo
 
 # Default value for keep_releases is 5
 set :keep_releases, 20
-
-set :whenever_identifier, ->{ "#{fetch(:application)}_#{fetch(:stage)}" }

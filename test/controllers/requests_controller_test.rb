@@ -1,6 +1,7 @@
 require 'test_helper'
 
 class RequestsControllerTest < ActionDispatch::IntegrationTest
+  include ActiveJob::TestHelper
 
   test 'invalid request returns the form to Turbo' do
     post requests_path, params: { request: { title: 'Incomplete listing' } },
@@ -33,8 +34,14 @@ class RequestsControllerTest < ActionDispatch::IntegrationTest
     assert_not request.email_confirmed?
     num_subscribers = Subscription.requests.confirmed.count
     assert num_subscribers > 0
-    assert_difference 'ActionMailer::Base.deliveries.size', +num_subscribers do
+    assert_enqueued_jobs num_subscribers, only: NotifySubscriberJob do
       get owner_show_request_url(request, token: request.owner_show_token)
+    end
+    assert_no_enqueued_jobs only: NotifySubscriberJob do
+      get owner_show_request_url(request, token: request.owner_show_token)
+    end
+    assert_difference 'ActionMailer::Base.deliveries.size', num_subscribers do
+      perform_enqueued_jobs only: NotifySubscriberJob
     end
     assert request.reload.email_confirmed?
   end
