@@ -26,11 +26,11 @@
 
 
 <%= render partial: 'shared/list_page_header', locals: { count: @offers.count, item: 'offer', header_class: 'welcome-list-header'} %>
-<div class="row">
+<div class="row" data-controller="sort">
   <% if @offers.count > 2 %>
     <%= render 'shared/sort_menu' %>
   <% end %>
-  <div class="sort">
+  <div class="sort" data-sort-target="list">
     <%= render partial: 'offers/list', locals: { offers: @offers } %>
   </div>
 </div>

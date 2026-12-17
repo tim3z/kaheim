@@ -3,10 +3,10 @@ class AnswersController < ApplicationController
 
   def create
     @answer = Answer.new(answer_params)
-    @answer.save or (render_item and return)
+    return render_item unless @answer.save
     ItemMailer.answer_mail(@answer).deliver_now
     ItemMailer.answer_mail_notification(@answer).deliver_now
-    redirect_to @answer.item, notice: t('answers.success')
+    redirect_to @answer.item, status: :see_other, notice: t('answers.success')
   end
 
   private
@@ -18,7 +18,7 @@ class AnswersController < ApplicationController
 
   def block_spam
     unless (user_signed_in? && current_user.confirmed?) || verify_captcha
-      flash[:error] = t('captcha.errors.verification_failed')
+      flash.now[:error] = t('captcha.errors.verification_failed')
       render_item
     end
   end
@@ -27,12 +27,12 @@ class AnswersController < ApplicationController
     @answer ||= Answer.new(answer_params)
     if @answer.item_type == Request.to_s
       @request = @answer.item
-      render 'requests/show'
+      render 'requests/show', status: :unprocessable_content
     elsif @answer.item_type == Offer.to_s
       @offer = @answer.item
-      render 'offers/show'
+      render 'offers/show', status: :unprocessable_content
     else
-      redirect_back(fallback_location: root_path, flash: { error: 'Invalid params' })
+      redirect_back(fallback_location: root_path, status: :see_other, flash: { error: 'Invalid params' })
     end
   end
 end

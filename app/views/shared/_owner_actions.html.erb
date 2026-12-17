@@ -1,0 +1,17 @@
+<div class="form-actions">
+  <% if item.outdated? %>
+    <%= link_to t('items.reactivate'), reactivate_path(item.get_or_create_reactivator.token), class: 'btn btn-primary' %>
+  <% end %>
+  <%= link_to t('helpers.links.edit'), edit_polymorphic_path(item, token: params[:token]), class: 'btn btn-outline-secondary' %>
+  <%= button_to polymorphic_path([:toggle_active, item], token: params[:token]),
+                method: :put, form_class: 'd-inline', class: 'btn btn-outline-secondary' do %>
+    <% if item.is_public? %>
+      <i class="fa fa-eye-slash"></i> <%= t('helpers.links.hide') %>
+    <% else %>
+      <i class="fa fa-eye"></i> <%= t('helpers.links.make_public') %>
+    <% end %>
+  <% end %>
+  <%= button_to t('helpers.links.destroy'), polymorphic_path(item, token: params[:token]),
+                method: :delete, class: 'btn btn-danger',
+                form: { class: 'd-inline', data: { turbo_confirm: t('helpers.links.confirm-delete') } } %>
+</div>

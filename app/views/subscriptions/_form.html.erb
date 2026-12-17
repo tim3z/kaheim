@@ -2,7 +2,7 @@
   <%= f.hidden_field item_type, value: true %>
   <div class="d-none">
     <%= f.form_group :no_spam do %>
-      <%= f.check_box :no_spam, class: "subscription-no-spam #{item_type}" %>
+      <%= f.check_box :no_spam, class: "subscription-no-spam #{item_type}", data: { subscription_target: 'noSpam' } %>
     <% end %>
   </div>
   <%= f.email_field :email,
@@ -11,7 +11,7 @@
                     placeholder: t('subscriptions.mail'),
                     hide_label: true,
                     class: "subscription-email #{item_type}",
-                    data: { :"item-type" => item_type } %>
-  <%= f.submit t('subscriptions.actions.subscribe'), class: "btn btn-primary #{item_type} subscription-submit-button", style: 'display: none' %>
-  <button type="button" class="btn btn-outline-secondary subscription-toggle-button <%= item_type %>" data-item-type="<%= item_type %>"><%= t('helpers.links.back') %></button>
+                    data: { subscription_target: 'email', action: 'input->subscription#update' } %>
+  <%= f.submit t('subscriptions.actions.subscribe'), class: "btn btn-primary #{item_type} subscription-submit-button", hidden: true, data: { subscription_target: 'submit' } %>
+  <button type="button" class="btn btn-outline-secondary subscription-toggle-button <%= item_type %>" data-subscription-target="back" data-action="subscription#toggle"><%= t('helpers.links.back') %></button>
 <% end %>

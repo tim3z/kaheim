@@ -14,7 +14,7 @@ class SubscriptionsControllerTest < ActionDispatch::IntegrationTest
     assert_difference 'ActionMailer::Base.deliveries.size', +1 do
       post subscriptions_create_path, params: {subscription: { email: email_address, offers: 'true', no_spam: 1 }}, headers: {'HTTP_REFERER': offers_url}
     end
-    assert_redirected_to offers_url
+    assert_redirected_to offers_url, status: :see_other
     assert_equal I18n.t('subscriptions.subscribe.success.unconfirmed'), flash[:notice]
 
     confirm_email = ActionMailer::Base.deliveries.last

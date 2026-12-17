@@ -1,28 +1,28 @@
 <% content_for :title, @request.title %>
 
 <div class="page-header">
-  <h1>
-    <%=t '.title', name: @request.owner_name %>
-    <% if current_user&.admin? %>
-      <%= link_to @request.blocked? ? 'Freischalten' : 'Sperren', @request.blocked? ? unblock_admin_request_path(@request) : block_admin_request_path(@request), method: :put, class: 'btn btn-outline-secondary' %>
-    <% end %>
-  </h1>
+  <h1 class="d-inline"><%= t '.title', name: @request.owner_name %></h1>
+  <% if current_user&.admin? %>
+    <%= button_to @request.blocked? ? 'Freischalten' : 'Sperren',
+                  @request.blocked? ? unblock_admin_request_path(@request) : block_admin_request_path(@request),
+                  method: :put, form_class: 'd-inline', class: 'btn btn-outline-secondary' %>
+  <% end %>
 </div>
 
-<div class="item">
+<div class="item" data-controller="details" data-owner-key="request-<%= @request.id %>"
+     data-owner-path="<%= owner_show_request_path(@request) %>">
 
-  <div class="request-edit-link" data-id="<%= @request.id %>" data-type="request">
-    <div class="inline-button toggle-collapse">
-      <div class="short"><%= t 'items.show.edit' %>
+  <div class="request-edit-link">
+    <button type="button" class="inline-button toggle-collapse" aria-expanded="false" data-action="details#toggle">
+      <span class="short"><%= t 'items.show.edit' %>
         <i class="fa fa-pencil"></i>
-      </div>
-      <div class="long"><%= t 'helpers.less' %>&#x25B2;</div>
-    </div>
+      </span>
+      <span class="long"><%= t 'helpers.less' %>&#x25B2;</span>
+    </button>
   </div>
 
   <div class="request-edit-link-form">
-    <div class="short transition"></div>
-    <div class="long transition">
+    <div class="collapse" data-details-target="panel">
       <p><%= t('items.request_edit_link.info_general') %></p>
       <p><%= t('items.request_edit_link.info_send_again') %></p>
       <%= render 'requests/request_edit_link_form', item: @request %>

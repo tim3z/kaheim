@@ -1,10 +1,6 @@
 <% content_for :title, @request.title %>
 
-<script type="text/javascript">
-    store_owner_token(<%= @request.id %>, 'request');
-</script>
-
-<div class="page-header">
+<div class="page-header" data-controller="owner" data-owner-key="request-<%= @request.id %>">
   <h1>
     <%=t 'requests.show.title', name: @request.owner_name %>
   </h1>
@@ -50,19 +46,4 @@
 
 <hr />
 
-<div class="form-actions">
-  <% if @request.outdated? %>
-    <%= link_to t('items.reactivate'), reactivate_path(@request.get_or_create_reactivator.token), class: 'btn btn-primary' %>
-  <% end %>
-  <%= link_to t('helpers.links.edit'), edit_request_path(@request, token: params[:token]), class: 'btn btn-outline-secondary' %>
-  <% if @request.is_public? %>
-    <%= link_to '<i class="fa fa-eye-slash"></i> '.html_safe + t('helpers.links.hide'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
-  <% else %>
-    <%= link_to '<i class="fa fa-eye"></i> '.html_safe + t('helpers.links.make_public'), toggle_active_request_path(@request, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
-  <% end %>
-  <%= link_to t('helpers.links.destroy'),
-              request_path(@request, token: params[:token]),
-              method: 'delete',
-              data: { confirm: t('helpers.links.confirm-delete') },
-              class: 'btn btn-danger' %>
-</div>
+<%= render 'shared/owner_actions', item: @request %>

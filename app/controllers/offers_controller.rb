@@ -42,44 +42,47 @@ class OffersController < ApplicationController
         ItemMailer.admin_notice_mail(@offer, admin).deliver_now
       end
 
-      @item = @offer
-      render 'pages/item_created'
+      redirect_to created_offers_path, status: :see_other
     else
-      render action: 'new'
+      render :new, status: :unprocessable_content
     end
+  end
+
+  def created
+    render 'shared/item_created', locals: { item_type: Offer.model_name.human }
   end
 
   def update
     if @offer.update(offer_params.except(:email))
-      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), notice: tm('helpers.update_success', @offer)
+      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), status: :see_other, notice: tm('helpers.update_success', @offer)
     else
-      render action: 'edit'
+      render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
     @offer.destroy
-    redirect_to offers_url
+    redirect_to offers_url, status: :see_other
   end
 
   def toggle_active
     if @offer.toggle!(:is_public)
-      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), notice: tm("helpers.#{@offer.is_public? ? 'make_public_success' : 'hide_success'}", @offer)
+      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), status: :see_other, notice: tm("helpers.#{@offer.is_public? ? 'make_public_success' : 'hide_success'}", @offer)
     else
-      render action: 'show'
+      render :show, status: :unprocessable_content
     end
   end
 
   def request_owner_link
     @offer = Offer.visible_for(current_user, Offer).find_by(id: params[:id])
     ItemMailer.item_edit_link_mail(@offer).deliver_now if params[:email] == @offer.email
-    redirect_to @offer, notice: t('items.request_edit_link.sent_notice')
+    redirect_to @offer, status: :see_other, notice: t('items.request_edit_link.sent_notice')
   end
 
   private
     def set_editable_offer
       @offer = GlobalID::Locator.locate_signed(params[:token], for: :owner)
-      redirect_to root_path, flash: { error: t('offers.invalid_token')} unless @offer
+      redirect_to root_path, status: :see_other, flash: { error: t('offers.invalid_token')} unless @offer
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

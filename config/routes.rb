@@ -17,6 +17,8 @@ Rails.application.routes.draw do
   devise_for :users, :controllers => {confirmations: 'confirmations'}
 
   resources :offers do
+    get :created, on: :collection
+
     member do
       put :toggle_active
       get :owner_show
@@ -25,6 +27,8 @@ Rails.application.routes.draw do
   end
 
   resources :requests do
+    get :created, on: :collection
+
     member do
       put :toggle_active
       get :owner_show

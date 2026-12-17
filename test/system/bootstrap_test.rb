@@ -5,14 +5,14 @@ class BootstrapTest < ApplicationSystemTestCase
     visit root_path(locale: :de)
     page.execute_script("window.navigationMarker = true")
     find("#offers a.btn-primary").click
-    assert_selector ".select2-selection", count: 1
+    assert_selector ".ts-control", count: 1
     assert page.evaluate_script("window.navigationMarker === true")
 
     find("a.navbar-brand").click
     assert_selector "#offers"
     page.go_back
 
-    assert_selector ".select2-selection", count: 1
+    assert_selector ".ts-control", count: 1
     find("#offer_from_date").click
     assert_selector "[data-vc-date-btn]", exact_text: "15", count: 1
   end
@@ -23,10 +23,12 @@ class BootstrapTest < ApplicationSystemTestCase
     find("[data-vc-date-btn]", exact_text: "15").click
     assert_match(/\A15\.\d{2}\.\d{4}\z/, find("#offer_from_date").value)
 
-    find(".select2-selection").click
-    find(".select2-search__field").set("Westst")
-    find(".select2-results__option[aria-selected]", exact_text: "Weststadt").click
+    find(".ts-control input").set("Westst")
+    find(".ts-dropdown .option", exact_text: "Weststadt").click
     assert_equal "Weststadt", find("#offer_district", visible: :all).value
+
+    find(".ts-control .clear-button").click
+    assert_equal "", find("#offer_district", visible: :all).value
 
     find("#gender-select-button").click
     find('.gender-select-item[data-gender="female"] a').click
@@ -35,6 +37,8 @@ class BootstrapTest < ApplicationSystemTestCase
 
   test "request date picker uses ISO dates in English" do
     visit new_request_path(locale: :en)
+    find("#request_title").set("Room")
+    assert_selector ".title .input-group-text", exact_text: "136"
     find("#request_from_date").click
     find("[data-vc-date-btn]", exact_text: "15").click
     assert_match(/\A\d{4}-\d{2}-15\z/, find("#request_from_date").value)

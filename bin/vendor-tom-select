@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+version=2.5.1
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL "https://registry.npmjs.org/tom-select/-/tom-select-$version.tgz" -o "$tmp/tom-select.tgz"
+tar -xzf "$tmp/tom-select.tgz" -C "$tmp" package/dist/js/tom-select.complete.min.js package/dist/css/tom-select.bootstrap5.css package/LICENSE
+cp "$tmp/package/dist/js/tom-select.complete.min.js" vendor/assets/javascripts/tom-select.js
+cp "$tmp/package/dist/css/tom-select.bootstrap5.css" vendor/assets/stylesheets/tom-select.bootstrap5.css
+cp "$tmp/package/LICENSE" vendor/tom-select.LICENSE

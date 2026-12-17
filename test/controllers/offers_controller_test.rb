@@ -2,13 +2,22 @@ require 'test_helper'
 
 class OffersControllerTest < ActionDispatch::IntegrationTest
 
+  test 'invalid offer returns the form to Turbo' do
+    post offers_path, params: { offer: { title: 'Incomplete listing' } },
+         headers: { 'Accept' => 'text/vnd.turbo-stream.html, text/html' }
+
+    assert_response :unprocessable_content
+    assert_equal 'text/html', response.media_type
+    assert_select 'textarea#offer_title', text: 'Incomplete listing'
+  end
+
   test 'editing a listing preserves the owner email' do
     item = offers(:tworooms)
     original_email = item.email
     patch offer_url(item, token: item.owner_show_token),
           params: { offer: { title: 'Updated title', email: 'changed@example.org' } }
 
-    assert_response :redirect
+    assert_response :see_other
     assert_equal 'Updated title', item.reload.title
     assert_equal original_email, item.email
   end

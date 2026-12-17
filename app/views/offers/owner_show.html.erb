@@ -1,10 +1,6 @@
 <% content_for :title, @offer.title %>
 
-<script type="text/javascript">
-    store_owner_token(<%= @offer.id %>, 'offer');
-</script>
-
-<div class="page-header">
+<div class="page-header" data-controller="owner" data-owner-key="offer-<%= @offer.id %>">
   <h1>
     <%=t 'offers.show.title', name: @offer.owner_name %>
   </h1>
@@ -70,19 +66,4 @@
 
 <hr />
 
-<div class="form-actions">
-  <% if @offer.outdated? %>
-    <%= link_to t('items.reactivate'), reactivate_path(@offer.get_or_create_reactivator.token), class: 'btn btn-primary' %>
-  <% end %>
-  <%= link_to t('helpers.links.edit'), edit_offer_path(@offer, token: params[:token]), class: 'btn btn-outline-secondary' %>
-  <% if @offer.is_public? %>
-    <%= link_to '<i class="fa fa-eye-slash"></i> '.html_safe + t('helpers.links.hide'), toggle_active_offer_path(@offer, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
-  <% else %>
-    <%= link_to '<i class="fa fa-eye"></i> '.html_safe + t('helpers.links.make_public'), toggle_active_offer_path(@offer, token: params[:token]), method: :put, class: 'btn btn-outline-secondary' %>
-  <% end %>
-  <%= link_to t('helpers.links.destroy'),
-              offer_path(@offer, token: params[:token]),
-              method: 'delete',
-              data: { confirm: t('helpers.links.confirm-delete') },
-              class: 'btn btn-danger' %>
-</div>
+<%= render 'shared/owner_actions', item: @offer %>

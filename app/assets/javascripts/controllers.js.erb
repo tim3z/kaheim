@@ -1,0 +1,146 @@
+import { Application, Controller } from "<%= asset_path('stimulus.js') %>"
+
+const application = Application.start()
+
+application.register("counter", class extends Controller {
+  connect() {
+    this.update()
+  }
+
+  update() {
+    const input = this.element
+    input.parentElement.querySelector(".input-group-text").textContent = input.maxLength - input.value.length
+  }
+})
+
+application.register("gender", class extends Controller {
+  choose(event) {
+    event.preventDefault()
+    const option = event.currentTarget
+    this.element.querySelector("button").replaceChildren(option.querySelector(".gender-label").cloneNode(true))
+    this.element.querySelector("input[type=hidden]").value = option.dataset.gender
+  }
+})
+
+application.register("calendar", class extends Controller {
+  connect() {
+    const input = this.element
+    const locale = document.body.dataset.locale
+    const date = locale === "de" ? input.value.split(".").reverse().join("-") : input.value
+    const options = {
+      inputMode: true,
+      locale,
+      enableDateToggle: false,
+      onChangeToInput(calendar) {
+        const selected = calendar.context.selectedDates[0]
+        if (!selected) return
+        input.value = locale === "de" ? selected.split("-").reverse().join(".") : selected
+        input.dispatchEvent(new Event("change", { bubbles: true }))
+        calendar.hide()
+      }
+    }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      options.selectedDates = [date]
+      options.selectedYear = Number(date.slice(0, 4))
+      options.selectedMonth = Number(date.slice(5, 7)) - 1
+    }
+
+    this.calendar = new VanillaCalendarPro.Calendar(input, options)
+    this.calendar.init()
+  }
+
+  disconnect() {
+    this.calendar?.destroy()
+    this.calendar = null
+  }
+})
+
+application.register("district", class extends Controller {
+  connect() {
+    const { placeholder, clearLabel, noResults } = this.element.dataset
+    this.picker = new TomSelect(this.element, {
+      plugins: { clear_button: { title: clearLabel } },
+      placeholder,
+      lockOptgroupOrder: true,
+      render: {
+        no_results: () => {
+          const message = document.createElement("div")
+          message.className = "no-results"
+          message.textContent = noResults
+          return message
+        }
+      }
+    })
+    this.picker.control_input.setAttribute("aria-label", placeholder)
+  }
+
+  disconnect() {
+    if (!this.picker) return
+    // Tom Select restores the original options on destroy. Keep the current selection for Turbo.
+    const value = this.element.value
+    this.picker.destroy()
+    this.element.value = value
+    this.picker = null
+  }
+})
+
+application.register("sort", class extends Controller {
+  static targets = ["list", "label"]
+
+  reorder(event) {
+    event.preventDefault()
+    const { sortAttr, sortOrder } = event.currentTarget.dataset
+    const direction = sortOrder === "asc" ? 1 : -1
+    const items = Array.from(this.listTarget.children)
+    items.sort((a, b) => direction * (a.getAttribute(sortAttr) - b.getAttribute(sortAttr)))
+    this.listTarget.append(...items)
+    this.labelTarget.textContent = event.currentTarget.textContent
+  }
+})
+
+application.register("owner", class extends Controller {
+  connect() {
+    const token = new URLSearchParams(location.search).get("token")
+    if (token) localStorage.setItem(this.element.dataset.ownerKey, token)
+  }
+})
+
+application.register("details", class extends Controller {
+  static targets = ["panel"]
+
+  toggle(event) {
+    const { ownerKey, ownerPath } = this.element.dataset
+    const token = ownerKey && localStorage.getItem(ownerKey)
+    if (token) {
+      const url = new URL(ownerPath, location.origin)
+      url.searchParams.set("token", token)
+      Turbo.visit(url)
+      return
+    }
+
+    const panel = this.panelTarget
+    if (panel.classList.contains("collapsing")) return
+    event.currentTarget.setAttribute("aria-expanded", !panel.classList.contains("show"))
+    bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false }).toggle()
+  }
+})
+
+application.register("subscription", class extends Controller {
+  static targets = ["heading", "form", "email", "noSpam", "submit", "back"]
+
+  toggle() {
+    this.headingTarget.hidden = !this.headingTarget.hidden
+    this.formTarget.hidden = !this.headingTarget.hidden
+    if (!this.formTarget.hidden) {
+      this.noSpamTarget.checked = true
+      this.update()
+      this.emailTarget.focus()
+    }
+  }
+
+  update() {
+    this.submitTarget.hidden = !this.emailTarget.value
+    this.backTarget.hidden = !this.submitTarget.hidden
+  }
+})

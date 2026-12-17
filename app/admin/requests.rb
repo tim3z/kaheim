@@ -20,10 +20,10 @@ ActiveAdmin.register Request do
 
   member_action :block, method: :put do
     Request.find(params[:id]).block!
-    redirect_back(fallback_location: root_path, notice: "Gesuch geblockt!")
+    redirect_back(fallback_location: root_path, status: :see_other, notice: "Gesuch geblockt!")
   end
   member_action :unblock, method: :put do
     Request.find(params[:id]).unblock!
-    redirect_back(fallback_location: root_path, notice: "Gesuch entblockt!")
+    redirect_back(fallback_location: root_path, status: :see_other, notice: "Gesuch entblockt!")
   end
 end

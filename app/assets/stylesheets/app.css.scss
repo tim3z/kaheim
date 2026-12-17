@@ -174,3 +174,10 @@ div.js-content {
     text-align: right;
   }
 }
+
+.group-logo:not(:hover) img:last-child,
+.group-logo:hover img:first-child,
+.subscribed-button:not(:hover) .subscribed-button-content:last-child,
+.subscribed-button:hover .subscribed-button-content:first-child {
+  display: none;
+}

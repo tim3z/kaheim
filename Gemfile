@@ -19,14 +19,9 @@ gem 'puma', '~> 8.2'
 gem 'bootsnap', '~> 1.4'
 # Use Uglifier as compressor for JavaScript assets
 gem 'uglifier', '>= 1.3.0'
-# Use CoffeeScript for .js.coffee assets and views
-gem 'coffee-rails', '~> 5.0'
-# See https://github.com/sstephenson/execjs#readme for more supported runtimes
-# gem 'therubyracer',  platforms: :ruby
 
-# Use jquery as the JavaScript library
-gem 'jquery-rails', '~> 4.3'
 gem 'turbo-rails', '~> 2.0'
+gem 'stimulus-rails', '~> 1.3'
 
 gem 'net-smtp'
 
@@ -66,9 +61,6 @@ gem 'font-awesome-rails', '~> 4.7'
 
 # better links in locales yml.
 gem 'it'
-
-# cool js selects
-gem 'select2-rails', '~> 4.0'
 
 gem 'groupdate', '~> 6.8'
 gem 'chartkick', '~> 5.3', '>= 5.3.1'

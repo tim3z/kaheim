@@ -5,6 +5,7 @@
       <%= f.text_area :title,
                       wrapper_class: 'title mb-3',
                       class: 'short-description', maxlength: 140,
+                      data: { controller: 'counter', action: 'input->counter#update' },
                       append: (@request.title ? 140 - @request.title.length : 140).to_s,
                       placeholder: tm('items.placeholder.title', Request),
                       hide_label: true %>
@@ -28,17 +29,17 @@
 
     <div class="col-md-4">
       <div class="info">
-        <div class="input-group gender">
+        <div class="input-group gender" data-controller="gender">
           <span class="input-group-text"><%= t('requests.help.gender_selection') %></span>
           <%= gender_select @request.gender %>
           <%= f.hidden_field :gender %>
         </div>
         <%= f.text_field :from_date, value: (l(f.object.from_date) if f.object.from_date),
                          prepend: t('activerecord.attributes.request.from_date'), hide_label: true,
-                         data: { behaviour: 'datepicker' }, autocomplete: 'off' %>
+                         data: { controller: 'calendar', action: 'turbo:before-cache@document->calendar#disconnect' }, autocomplete: 'off' %>
         <%= f.text_field :to_date, value: (l(f.object.to_date) if f.object.to_date),
                          prepend: t('activerecord.attributes.request.to_date'), hide_label: true,
-                         data: { behaviour: 'datepicker' }, autocomplete: 'off',
+                         data: { controller: 'calendar', action: 'turbo:before-cache@document->calendar#disconnect' }, autocomplete: 'off',
                          help: t('items.placeholder.temporal') %>
         <% unless @request.id %>
           <%= f.form_group :no_spam, class: 'mb-0' do %>

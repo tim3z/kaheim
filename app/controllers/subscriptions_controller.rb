@@ -12,38 +12,38 @@ class SubscriptionsController < ApplicationController
       ip = request.remote_ip
       logger.debug "Blocking #{ip}"
       Rack::Attack.cache.write("block #{ip}", true, 30.days)
-      return
+      return head :no_content
     end
     if @subscription.changed?
       unless @subscription.save
-        redirect_back(fallback_location: root_path, flash: { error: t('subscriptions.subscribe.error_save') + ' ' + @subscription.errors.full_messages.join('. ') + '.'})
+        redirect_back(fallback_location: root_path, status: :see_other, flash: { error: t('subscriptions.subscribe.error_save') + ' ' + @subscription.errors.full_messages.join('. ') + '.'})
         return
       end
       if @subscription.confirmed?
         SubscriptionMailer.subscribe_notification(@subscription).deliver_now unless user_signed_in?
-        redirect_back(fallback_location: root_path, notice: t('subscriptions.subscribe.success.confirmed'))
+        redirect_back(fallback_location: root_path, status: :see_other, notice: t('subscriptions.subscribe.success.confirmed'))
         return
       end
     end
     if user_signed_in? && current_user.email == @subscription.email
       if current_user.confirmed?
         @subscription.confirm!
-        redirect_back(fallback_location: root_path)
+        redirect_back(fallback_location: root_path, status: :see_other)
       else
-        redirect_back(fallback_location: root_path, notice: t('subscriptions.subscribe.success.unconfirmed_user'))
+        redirect_back(fallback_location: root_path, status: :see_other, notice: t('subscriptions.subscribe.success.unconfirmed_user'))
       end
     elsif @subscription.confirmed?
-      redirect_back(fallback_location: root_path, flash: { error: t('subscriptions.subscribe.error_existing')})
+      redirect_back(fallback_location: root_path, status: :see_other, flash: { error: t('subscriptions.subscribe.error_existing')})
     else
       SubscriptionMailer.confirmation_request(@subscription).deliver_now
-      redirect_back(fallback_location: root_path, notice: t('subscriptions.subscribe.success.unconfirmed'))
+      redirect_back(fallback_location: root_path, status: :see_other, notice: t('subscriptions.subscribe.success.unconfirmed'))
     end
   end
 
   def unsubscribe_user
     @subscription = Subscription.find_by_email(current_user.email)
     unless @subscription
-      redirect_back(fallback_location: root_path, flash: { error: t('subscriptions.unsubscribe.not_subscribed')})
+      redirect_back(fallback_location: root_path, status: :see_other, flash: { error: t('subscriptions.unsubscribe.not_subscribed')})
       return
     end
     @subscription.offers = false if subscription_params[:offers] == 'true'
@@ -53,13 +53,13 @@ class SubscriptionsController < ApplicationController
     else
       @subscription.destroy
     end
-    redirect_back(fallback_location: root_path)
+    redirect_back(fallback_location: root_path, status: :see_other)
   end
 
   def destroy
     @subscription = Subscription.find_by_unsubscribe_token(params[:unsubscribe_token])
     unless @subscription
-      redirect_to root_path, flash: { error: t('subscriptions.unsubscribe.bad_token')}
+      redirect_to root_path, status: :see_other, flash: { error: t('subscriptions.unsubscribe.bad_token')}
       return
     end
     case params[:item_type]
@@ -71,7 +71,7 @@ class SubscriptionsController < ApplicationController
         @subscription.offers = false
         @subscription.requests = false
       else
-        redirect_to root_path, flash: { error: t('subscriptions.unsubscribe.bad_item_type')}
+        redirect_to root_path, status: :see_other, flash: { error: t('subscriptions.unsubscribe.bad_item_type')}
         return
     end
     if @subscription.offers || @subscription.requests
@@ -82,7 +82,7 @@ class SubscriptionsController < ApplicationController
     unless user_signed_in?
       SubscriptionMailer.unsubscribe_notification(@subscription).deliver_now
     end
-    redirect_to root_path, notice: t('subscriptions.unsubscribe.success')
+    redirect_to root_path, status: :see_other, notice: t('subscriptions.unsubscribe.success')
   end
 
   def confirm
@@ -101,7 +101,7 @@ class SubscriptionsController < ApplicationController
 
   def check_offers_or_requests
     unless subscription_params[:offers] == 'true' || subscription_params[:requests] == 'true' || subscription_params[:spam] == 'true'
-      redirect_back(fallback_location: root_path, flash: { error: t('subscriptions.subscribe.nothing_selected')})
+      redirect_back(fallback_location: root_path, status: :see_other, flash: { error: t('subscriptions.subscribe.nothing_selected')})
     end
   end
 

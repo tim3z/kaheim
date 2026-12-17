@@ -5,7 +5,7 @@ class ApplicationController < ActionController::Base
 
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :set_locale
-  after_action :store_location
+  after_action :store_location, if: -> { request.get? }
 
   def authenticate_admin_user!
     authenticate_user!

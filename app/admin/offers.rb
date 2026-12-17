@@ -20,10 +20,10 @@ ActiveAdmin.register Offer do
 
   member_action :block, method: :put do
     Offer.find(params[:id]).block!
-    redirect_back(fallback_location: root_path, notice: "Angebot geblockt!")
+    redirect_back(fallback_location: root_path, status: :see_other, notice: "Angebot geblockt!")
   end
   member_action :unblock, method: :put do
     Offer.find(params[:id]).unblock!
-    redirect_back(fallback_location: root_path, notice: "Angebot entblockt!")
+    redirect_back(fallback_location: root_path, status: :see_other, notice: "Angebot entblockt!")
   end
 end

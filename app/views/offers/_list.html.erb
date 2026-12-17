@@ -4,7 +4,7 @@
   </div>
 <% end %>
 <% offers.each do |offer| %>
-    <fieldset class="item sort-item" data-rent="<%= offer.rent %>" data-size="<%= offer.size %>" data-from-date="<%= offer.from_date.to_time.to_i %>" data-updated-at="<%= offer.updated_at.to_i %>">
+    <fieldset data-controller="details" class="item sort-item" data-rent="<%= offer.rent %>" data-size="<%= offer.size %>" data-from-date="<%= offer.from_date.to_time.to_i %>" data-updated-at="<%= offer.updated_at.to_i %>">
       <%= badges_for offer %>
 
       <div class="title">
@@ -52,15 +52,14 @@
       </table>
 
       <div class="description">
-        <div class="short transition"></div>
-        <div class="long transition"><%= auto_link simple_format(offer.description) %></div>
+        <div class="collapse" data-details-target="panel"><%= auto_link simple_format(offer.description) %></div>
       </div>
 
       <div class="contact">
-        <div class="inline-button toggle-collapse">
-          <div class="short"><%= t 'helpers.more' %>&#x25BC;</div>
-          <div class="long"><%= t 'helpers.less' %>&#x25B2;</div>
-        </div>
+        <button type="button" class="inline-button toggle-collapse" aria-expanded="false" data-action="details#toggle">
+          <span class="short"><%= t 'helpers.more' %>&#x25BC;</span>
+          <span class="long"><%= t 'helpers.less' %>&#x25B2;</span>
+        </button>
 
         <div class="inline-button answer">
           <%= link_to offer_path(offer, anchor: 'reply') do %>

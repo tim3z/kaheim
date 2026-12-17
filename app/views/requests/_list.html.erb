@@ -4,7 +4,7 @@
   </div>
 <% end %>
 <% requests.each do |request| %>
-<fieldset class="item">
+<fieldset data-controller="details" class="item">
   <%= badges_for request %>
 
   <div class="title">
@@ -30,15 +30,14 @@
   </table>
 
   <div class="description">
-    <div class="short transition"></div>
-    <div class="long transition"><%= auto_link simple_format(request.description) %></div>
+    <div class="collapse" data-details-target="panel"><%= auto_link simple_format(request.description) %></div>
   </div>
 
   <div class="contact">
-    <div class="inline-button toggle-collapse">
-      <div class="short"><%= t 'helpers.more' %>&#x25BC;</div>
-      <div class="long"><%= t 'helpers.less' %>&#x25B2;</div>
-    </div>
+    <button type="button" class="inline-button toggle-collapse" aria-expanded="false" data-action="details#toggle">
+      <span class="short"><%= t 'helpers.more' %>&#x25BC;</span>
+      <span class="long"><%= t 'helpers.less' %>&#x25B2;</span>
+    </button>
 
     <div class="inline-button answer">
       <%= link_to request_path(request, anchor: 'reply') do %>

@@ -151,16 +151,16 @@
   }
 }
 
-.long {
-  padding: 5px;
-  padding-left: 0px;
-  margin-top: 8px;
-  display: none;
-}
+.toggle-collapse {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
 
-.short {
-  padding: 0px;
-  margin-top: 0px;
+  &[aria-expanded="false"] .long,
+  &[aria-expanded="true"] .short {
+    display: none;
+  }
 }
 
 #reply {

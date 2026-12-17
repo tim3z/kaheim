@@ -24,7 +24,7 @@ module ItemsHelper
     end <<
     content_tag(:ul, class: 'dropdown-menu dropdown-menu-auto', role: 'menu', data: { turbo: false }) do
       %w(female male dontcare).map do |gender|
-        content_tag(:li, class: 'gender-select-item', 'data-gender' => gender) do
+        content_tag(:li, class: 'gender-select-item', data: { gender: gender, action: 'click->gender#choose' }) do
           link_to '#', class: 'dropdown-item' do
             content_tag :span, class: 'gender-label' do
               gender_icon gender

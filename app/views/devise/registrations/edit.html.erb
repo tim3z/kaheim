@@ -19,5 +19,9 @@
 
 <h3><%= t('.cancel_my_account', default: 'Cancel my account') %></h3>
 
-<p><%= t('.unhappy', default: 'Unhappy') %>? <%= link_to t('.cancel_my_account', default: "Cancel my account"), registration_path(resource_name), data: { confirm: t('.are_you_sure', default: "Are you sure?") }, method: :delete, class: 'btn btn-danger' %></p>
-
+<div>
+  <%= t('.unhappy', default: 'Unhappy') %>?
+  <%= button_to t('.cancel_my_account', default: 'Cancel my account'), registration_path(resource_name),
+                method: :delete, class: 'btn btn-danger',
+                form: { class: 'd-inline', data: { turbo_confirm: t('.are_you_sure', default: 'Are you sure?') } } %>
+</div>
