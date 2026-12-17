@@ -15,7 +15,7 @@ $(document).on 'click', '.sort-trigger', (event) ->
   $('.sort .sort-item').tsort(order: $(this).data('sort-order'), attr: $(this).data('sort-attr'))
   event.preventDefault()
 
-document.addEventListener "turbolinks:load", ->
+document.addEventListener "turbo:load", ->
   $('.short-description').on('input', ->
     $(this).siblings('.input-group-text').text(140 - this.value.length)
   ).trigger('input')
@@ -55,10 +55,10 @@ document.addEventListener "turbolinks:load", ->
       inline_button = $(this).find('.inline-button')
       inline_button.removeClass('toggle-collapse')
       inline_button.on 'click', (event) ->
-        Turbolinks.visit("/#{item_type}s/#{item_id}/owner_show?token=#{token}")
+        Turbo.visit("/#{item_type}s/#{item_id}/owner_show?token=#{encodeURIComponent(token)}")
 
 
-document.addEventListener "turbolinks:before-cache", ->
+document.addEventListener "turbo:before-cache", ->
   $('[data-behaviour~=datepicker]').each ->
     $(this).data('calendar')?.destroy()
   $('select.select2-hidden-accessible').select2('destroy')

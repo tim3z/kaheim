@@ -12,8 +12,9 @@
 //
 //= require jquery
 //= require jquery_ujs
-//= require turbolinks
-//= require_tree .
+//= require app
+//= require items
+//= require subscriptions
 //= require popper
 //= require bootstrap
 //= require vanilla-calendar-pro

@@ -22,7 +22,7 @@ module ItemsHelper
     content_tag(:button, id: 'gender-select-button', type: 'button', class: 'btn btn-outline-secondary border dropdown-toggle', 'data-bs-toggle' => 'dropdown', 'aria-expanded' => 'false') do
       gender_icon(value)
     end <<
-    content_tag(:ul, class: 'dropdown-menu dropdown-menu-auto', role: 'menu', 'data-no-turbolink' => true) do
+    content_tag(:ul, class: 'dropdown-menu dropdown-menu-auto', role: 'menu', data: { turbo: false }) do
       %w(female male dontcare).map do |gender|
         content_tag(:li, class: 'gender-select-item', 'data-gender' => gender) do
           link_to '#', class: 'dropdown-item' do

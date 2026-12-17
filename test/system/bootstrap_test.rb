@@ -1,6 +1,22 @@
 require "application_system_test_case"
 
 class BootstrapTest < ApplicationSystemTestCase
+  test "Turbo restores the offer form widgets after back navigation" do
+    visit root_path(locale: :de)
+    page.execute_script("window.navigationMarker = true")
+    find("#offers a.btn-primary").click
+    assert_selector ".select2-selection", count: 1
+    assert page.evaluate_script("window.navigationMarker === true")
+
+    find("a.navbar-brand").click
+    assert_selector "#offers"
+    page.go_back
+
+    assert_selector ".select2-selection", count: 1
+    find("#offer_from_date").click
+    assert_selector "[data-vc-date-btn]", exact_text: "15", count: 1
+  end
+
   test "offer form supports localized dates, district search and gender selection" do
     visit new_offer_path(locale: :de)
     find("#offer_from_date").click

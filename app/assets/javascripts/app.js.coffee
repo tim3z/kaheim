@@ -1,3 +1,7 @@
+# Listing creation renders a confirmation page directly. Keep native form submissions.
+document.addEventListener 'DOMContentLoaded', ->
+  Turbo.config.forms.mode = 'optin'
+
 # show colored version of group logos on hover
 $(document).on 'mouseenter mouseleave', '.group-logo', ->
   # first img is black-white

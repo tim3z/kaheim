@@ -3,8 +3,11 @@
 <head>
   <meta charset="utf-8">
   <title><%= (yield(:title) + ' - ' unless yield(:title).blank?).to_s + 'Kaheim' %></title>
-  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
-  <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbo-track': 'reload' %>
+  <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+  <%= javascript_include_tag 'turbo', type: 'module', 'data-turbo-track': 'reload' %>
+  <%# Owner confirmation and reactivation links must only run on click. %>
+  <meta name="turbo-prefetch" content="false">
   <%= favicon_link_tag 'logo-inverted.png' %>
   <%= csrf_meta_tags %>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -58,7 +61,7 @@
               </a>
               <ul class="dropdown-menu dropdown-menu-end">
                 <% if current_user.admin %>
-                  <li><%= link_to 'Admin', '/admin', class: 'dropdown-item' %></li>
+                  <li><%= link_to 'Admin', '/admin', data: { turbo: false }, class: 'dropdown-item' %></li>
                 <% end %>
                 <li>
                   <%= link_to t('helpers.links.edit_user'), edit_user_registration_path, class: 'dropdown-item' %>
