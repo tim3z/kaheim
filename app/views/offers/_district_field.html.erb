@@ -1,0 +1,19 @@
+<div class="position-relative" data-controller="district" data-action="turbo:before-cache@document->district#close">
+  <% label = t('activerecord.attributes.offer.district') %>
+  <%= f.text_field :district, hide_label: true, placeholder: label, wrapper_class: 'mb-0',
+                   maxlength: 255, autocomplete: 'off', role: 'combobox',
+                   aria: { label: label, autocomplete: 'list', controls: 'district-options', expanded: false },
+                   data: { district_target: 'input',
+                           action: 'focus->district#filter click->district#filter input->district#filter keydown->district#navigate blur->district#close' } %>
+  <div id="district-options" class="dropdown-menu w-100 overflow-auto" role="listbox" aria-label="<%= label %>"
+       data-district-target="menu" data-action="mousedown->district#keepFocus click->district#choose">
+    <% OffersHelper::DISTRICTS.each do |group, districts| %>
+      <div role="group" aria-label="<%= group %>" data-district-target="group">
+        <div class="dropdown-header"><%= group %></div>
+        <% districts.each do |district| %>
+          <div class="dropdown-item" id="district-<%= district.parameterize %>" role="option"><%= district %></div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

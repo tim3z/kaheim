@@ -56,6 +56,16 @@
     clear: both;
   }
 
+  #district-options {
+    top: 100%;
+    left: 0;
+    max-height: min(16rem, 40vh);
+
+    .dropdown-item {
+      cursor: pointer;
+    }
+  }
+
   .description {
     margin: 5px;
     width: 100%;

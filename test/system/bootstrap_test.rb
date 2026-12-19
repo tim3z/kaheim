@@ -5,14 +5,15 @@ class BootstrapTest < ApplicationSystemTestCase
     visit root_path(locale: :de)
     page.execute_script("window.navigationMarker = true")
     find("#offers a.btn-primary").click
-    assert_selector ".ts-control", count: 1
+    assert_selector "#offer_district", count: 1
     assert page.evaluate_script("window.navigationMarker === true")
 
     find("a.navbar-brand").click
     assert_selector "#offers"
     page.go_back
 
-    assert_selector ".ts-control", count: 1
+    find("#offer_district").click
+    assert_selector "#district-options [role=group]", count: 6
     find("#offer_from_date").click
     assert_selector "[data-vc-date-btn]", exact_text: "15", count: 1
   end
@@ -23,14 +24,21 @@ class BootstrapTest < ApplicationSystemTestCase
     find("[data-vc-date-btn]", exact_text: "15").click
     assert_match(/\A15\.\d{2}\.\d{4}\z/, find("#offer_from_date").value)
 
-    find(".ts-control input").set("Westst")
-    find(".ts-dropdown .option", exact_text: "Weststadt").click
-    assert_equal "Weststadt", find("#offer_district", visible: :all).value
+    district = find("#offer_district")
+    height = district.native.rect.height
+    district.set("Westst")
+    find("#district-options [role=option]", exact_text: "Weststadt").click
+    assert_equal "Weststadt", district.value
+    assert_equal height, district.native.rect.height
 
-    find(".ts-control .clear-button").click
-    assert_equal "", find("#offer_district", visible: :all).value
+    district.set("Durl")
+    district.send_keys(:arrow_down, :tab)
+    assert_equal "Durlach", district.value
+    assert_no_selector "#offer_district:focus"
 
+    district.set("Eigener Stadtteil")
     find("#gender-select-button").click
+    assert_equal "Eigener Stadtteil", district.value
     find('.gender-select-item[data-gender="female"] a').click
     assert_equal "female", find("#offer_gender", visible: :all).value
   end

@@ -101,9 +101,6 @@ de:
     by_updated_at: Neuestes
 
   offers:
-    district_picker:
-      clear: "Stadtteil entfernen"
-      no_results: "Kein Stadtteil gefunden"
     invalid_token: Angebot nicht gefunden
     new:
       title: "Angebot erstellen"

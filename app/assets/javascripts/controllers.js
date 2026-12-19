@@ -57,31 +57,76 @@ application.register("calendar", class extends Controller {
 })
 
 application.register("district", class extends Controller {
-  connect() {
-    const { placeholder, clearLabel, noResults } = this.element.dataset
-    this.picker = new TomSelect(this.element, {
-      plugins: { clear_button: { title: clearLabel } },
-      placeholder,
-      lockOptgroupOrder: true,
-      render: {
-        no_results: () => {
-          const message = document.createElement("div")
-          message.className = "no-results"
-          message.textContent = noResults
-          return message
-        }
-      }
+  static targets = ["input", "menu", "group"]
+
+  filter() {
+    const query = this.inputTarget.value.trim().toLowerCase()
+    this.groupTargets.forEach(group => {
+      const options = group.querySelectorAll('[role="option"]')
+      options.forEach(option => {
+        option.hidden = !option.textContent.toLowerCase().includes(query)
+      })
+      group.hidden = !group.querySelector('[role="option"]:not([hidden])')
     })
-    this.picker.control_input.setAttribute("aria-label", placeholder)
+    this.highlight(null)
+    this.toggle(this.groupTargets.some(group => !group.hidden))
   }
 
-  disconnect() {
-    if (!this.picker) return
-    // Tom Select restores the original options on destroy. Keep the current selection for Turbo.
-    const value = this.element.value
-    this.picker.destroy()
-    this.element.value = value
-    this.picker = null
+  navigate(event) {
+    if (event.isComposing) return
+    if (event.key === "Escape") return this.close()
+    if (this.active && ["Enter", "Tab"].includes(event.key)) {
+      if (event.key === "Enter") event.preventDefault()
+      return this.select(this.active)
+    }
+    if (!["ArrowDown", "ArrowUp"].includes(event.key)) return
+
+    event.preventDefault()
+    if (!this.menuTarget.classList.contains("show")) this.filter()
+    const options = Array.from(this.menuTarget.querySelectorAll('[role="option"]:not([hidden])'))
+    if (!options.length) return
+    const index = options.indexOf(this.active)
+    const next = event.key === "ArrowDown" ? index + 1 : (index < 0 ? -1 : index - 1)
+    this.highlight(options.at(next % options.length))
+    this.active.scrollIntoView({ block: "nearest" })
+  }
+
+  keepFocus(event) {
+    // Keep the input focused until the click, but allow dragging the scrollbar.
+    if (event.target !== this.menuTarget) event.preventDefault()
+  }
+
+  choose(event) {
+    const option = event.target.closest('[role="option"]')
+    if (option) this.select(option)
+  }
+
+  select(option) {
+    this.inputTarget.value = option.textContent
+    this.inputTarget.dispatchEvent(new Event("input", { bubbles: true }))
+    this.inputTarget.dispatchEvent(new Event("change", { bubbles: true }))
+    this.close()
+  }
+
+  highlight(option) {
+    this.active?.classList.remove("active")
+    this.active = option
+    if (option) {
+      option.classList.add("active")
+      this.inputTarget.setAttribute("aria-activedescendant", option.id)
+    } else {
+      this.inputTarget.removeAttribute("aria-activedescendant")
+    }
+  }
+
+  toggle(open) {
+    this.menuTarget.classList.toggle("show", open)
+    this.inputTarget.setAttribute("aria-expanded", open)
+  }
+
+  close() {
+    this.highlight(null)
+    this.toggle(false)
   }
 })
 

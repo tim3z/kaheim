@@ -63,54 +63,7 @@
         <%= f.text_field :zip_code,
                          hide_label: true,
                          placeholder: t('activerecord.attributes.offer.zip_code') %>
-        <%= f.select :district,
-                     grouped_options_for_select([["Der Westen", [
-                         "Daxlanden",
-                         "Grünwinkel",
-                         "Mühlburg",
-                         "Oberreut",
-                         "Weststadt",
-                     ]],
-                                                 ["Die Innenstadt", ["Innenstadt"]],
-                                                 ["Der Osten", [
-                                                     "Durlach",
-                                                     "Grötzingen",
-                                                     "Hagsfeld",
-                                                     "Oststadt",
-                                                     "Rintheim",
-                                                 ]],
-                                                 ["Der Norden", [
-                                                     "Knielingen",
-                                                     "Neureut",
-                                                     "Nordstadt",
-                                                     "Nordweststadt",
-                                                     "Waldstadt",
-                                                 ]],
-                                                 ["Der Süden", [
-                                                     "Beiertheim-Bulach",
-                                                     "Rüppurr",
-                                                     "Südstadt",
-                                                     "Südweststadt",
-                                                     "Weiherfeld-Dammerstock",
-                                                 ]],
-                                                 ["Die Bergdörfer", [
-                                                     "Grünwettersbach",
-                                                     "Hohenwettersbach",
-                                                     "Stupferich",
-                                                     "Palmbach",
-                                                     "Wolfartsweier",
-                                                 ]]], @offer.district),
-                     {placeholder: t('activerecord.attributes.offer.district'),
-                      hide_label: true,
-                      wrapper_class: 'mb-0 d-flex flex-column',
-                      include_blank: true},
-                     data: {
-                       controller: 'district',
-                       action: 'turbo:before-cache@document->district#disconnect',
-                       placeholder: t('activerecord.attributes.offer.district'),
-                       clear_label: t('offers.district_picker.clear'),
-                       no_results: t('offers.district_picker.no_results')
-                     } %>
+        <%= render 'district_field', f: f %>
       </div>
     </div>
   </div>
