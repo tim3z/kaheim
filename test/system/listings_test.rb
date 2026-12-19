@@ -18,6 +18,20 @@ class ListingsTest < ApplicationSystemTestCase
     assert_selector ".sort-item .description .show", count: 1
   end
 
+  test "listing titles open the owner page only for locally recognized items" do
+    offer = offers(:tworooms)
+    visit owner_show_offer_path(offer, token: offer.owner_show_token)
+    find("a.navbar-brand").click
+    click_link offer.title, href: offer_path(offer)
+    assert_current_path owner_show_offer_path(offer), ignore_query: true
+    assert_selector "#edit-item"
+
+    visit requests_path
+    request = requests(:need_room)
+    click_link request.title, href: request_path(request)
+    assert_current_path request_path(request)
+  end
+
   test "subscription controls are scoped to each listing type" do
     visit root_path
     within "#offers" do

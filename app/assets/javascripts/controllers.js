@@ -189,13 +189,29 @@ application.register("owner", class extends Controller {
 application.register("details", class extends Controller {
   static targets = ["panel"]
 
-  toggle(event) {
-    const { ownerKey, ownerPath } = this.element.dataset
+  ownerUrl({ ownerKey, ownerPath }) {
     const token = ownerKey && localStorage.getItem(ownerKey)
-    if (token) {
-      const url = new URL(ownerPath, location.origin)
+    if (!token) return
+
+    const url = new URL(ownerPath, location.origin)
+    url.searchParams.set("token", token)
+    return url
+  }
+
+  openTitle(event) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    const url = this.ownerUrl(event.currentTarget.dataset)
+    if (!url) return
+
+    event.preventDefault()
+    Turbo.visit(url)
+  }
+
+  toggle(event) {
+    const url = this.ownerUrl(this.element.dataset)
+    if (url) {
       url.hash = "edit-item"
-      url.searchParams.set("token", token)
       Turbo.visit(url)
       return
     }

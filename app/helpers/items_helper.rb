@@ -1,4 +1,12 @@
 module ItemsHelper
+  def listing_title_link(item)
+    link_to item.title, item, data: {
+      action: "click->details#openTitle",
+      owner_key: "#{item.model_name.param_key}-#{item.id}",
+      owner_path: polymorphic_path(item, action: :owner_show)
+    }
+  end
+
   def badges_for item
     result = +''
     result << content_tag(:span, t('helpers.hidden'), class: 'badge text-bg-secondary') << ' ' unless item.is_public?
