@@ -194,6 +194,7 @@ application.register("details", class extends Controller {
     const token = ownerKey && localStorage.getItem(ownerKey)
     if (token) {
       const url = new URL(ownerPath, location.origin)
+      url.hash = "edit-item"
       url.searchParams.set("token", token)
       Turbo.visit(url)
       return

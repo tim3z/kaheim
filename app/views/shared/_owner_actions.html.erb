@@ -2,7 +2,7 @@
   <% if item.outdated? %>
     <%= link_to t('items.reactivate'), reactivate_path(item.get_or_create_reactivator.token), class: 'btn btn-primary' %>
   <% end %>
-  <%= link_to t('helpers.links.edit'), edit_polymorphic_path(item, token: params[:token]), class: 'btn btn-outline-secondary' %>
+  <%= link_to t('helpers.links.edit'), edit_polymorphic_path(item, token: params[:token]), id: 'edit-item', class: 'btn btn-outline-secondary' %>
   <%= button_to polymorphic_path([:toggle_active, item], token: params[:token]),
                 method: :put, form_class: 'd-inline', class: 'btn btn-outline-secondary' do %>
     <% if item.is_public? %>
