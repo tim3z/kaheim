@@ -19,13 +19,18 @@ Das Kaheim-Team kannst du <%= mail_to 'team@kaheim.de', 'per Mail', encode: 'hex
 
 <p>
   Personenbezogene Angaben speichern wir nur, soweit das für den Zimmerbörsenbetrieb notwendig ist.
-  Wenn du dich registrierst, speichern wir deinen Namen und deine E-Mail-Adresse.
+  Angebote und Gesuche werden gespeichert, öffentlich angezeigt und der Titel eines neuen Eintrags wird an alle gesendet,
+  die Benachrichtigungen für neue Einträge abonniert haben.
   Dein Name wird öffentlich mit deinen Einträgen angezeigt. Deine E-Mail-Adresse ist nur für Administratoren sichtbar.
-  Den Account kannst du jederzeit auf deiner Profilseite löschen, was auch zur Löschung deiner Einträge führt.
+  Damit du deine eigenen Einträge bearbeiten kannst, speichern wir in deinem Browser den notwendigen Zugangsschlüssel
+  und senden dir per E-Mail einen Link zu, der den Zugangsschlüssel enthält.
+  Über die Bearbeitungsfunktion kannst du deine Einträge jederzeit löschen.
 </p>
 
 <p>
-  Abonnierst du Benachrichtigungen für neue Angebote oder Gesuche, speichern wir deine E-Mail-Adresse solange, bis du das Abonnement wieder löschst.
+  Abonnierst du Benachrichtigungen für neue Angebote oder Gesuche, speichern wir deine E-Mail-Adresse so lange,
+  bis du das Abonnement wieder löschst.
+  Dazu findest du in jeder Benachrichtigung einen Abmeldelink.
 </p>
 
 <p>
@@ -33,15 +38,16 @@ Das Kaheim-Team kannst du <%= mail_to 'team@kaheim.de', 'per Mail', encode: 'hex
   Dabei bekommt er auch deine E-Mail-Adresse, damit er dir antworten kann.
   Außerdem wird deine Antwort in unserer Datenbank gespeichert und ist dann für den Besitzer des zugehörigen Eintrages sichtbar.
   So behält dieser einen Überblick über die Antworten, die er schon bekommen hat.
-  Wird ein Eintrag gelöscht, so werden alle gespeicherten Antworten darauf auch gelöscht.
+  Wird ein Eintrag gelöscht, so werden auch alle zugehörigen Antworten gelöscht.
 </p>
 
 <p>
   Von dir erstellte Einträge sind öffentlich sichtbar, sobald du deine E-Mail-Adresse bestätigt hast.
   Du kannst deine Einträge jederzeit unsichtbar machen oder löschen.
-  30 Tage nach der letzten Änderung wird ein Eintrag unsichtbar und muss dann von dir reaktiviert werden, um wieder für 30 Tage sichtbar zu sein.
+  31 Tage nach der letzten Änderung wird ein Eintrag unsichtbar und muss dann von dir reaktiviert werden,
+  um wieder für 31 Tage sichtbar zu sein.
   Dazu bekommst du eine E-Mail mit einem Link zugeschickt.
-  Wird ein Eintrag nicht reaktiviert, so wird er nach 100 Tagen automatisch gelöscht.
+  Wird ein Eintrag nicht reaktiviert, so wird er nach weiteren 100 Tagen automatisch gelöscht.
 </p>
 
 <p>
