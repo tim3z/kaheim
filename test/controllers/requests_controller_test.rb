@@ -3,6 +3,23 @@ require 'test_helper'
 class RequestsControllerTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
 
+  test 'anonymous submissions require a CSRF token and accept the Turbo header' do
+    ActionController::Base.with(allow_forgery_protection: true) do
+      get new_request_path
+      token = response.parsed_body.at_css('meta[name="csrf-token"]')['content']
+      params = { request: { title: 'Room wanted', description: 'Looking for a room',
+                            owner_name: 'Alex', email: 'alex@example.org', no_spam: '1' } }
+
+      assert_no_difference 'Request.count' do
+        post requests_path, params: params
+        assert_response :unprocessable_content
+      end
+
+      post requests_path, params: params, headers: { 'X-CSRF-Token' => token }
+      assert_redirected_to created_requests_path, status: :see_other
+    end
+  end
+
   test 'invalid request returns the form to Turbo' do
     post requests_path, params: { request: { title: 'Incomplete listing' } },
          headers: { 'Accept' => 'text/vnd.turbo-stream.html, text/html' }

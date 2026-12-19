@@ -1,6 +1,4 @@
 class ApplicationController < ActionController::Base
-  # Prevent CSRF attacks by ignoring the session
-  protect_from_forgery
   delegate :tm, to: :view_context
 
   before_action :configure_permitted_parameters, if: :devise_controller?
