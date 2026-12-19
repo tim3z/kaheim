@@ -1,6 +1,6 @@
 module ItemsHelper
   def badges_for item
-    result = ''
+    result = +''
     result << content_tag(:span, t('helpers.hidden'), class: 'badge text-bg-secondary') << ' ' unless item.is_public?
     result << content_tag(:span, t('items.outdated'), class: 'badge text-bg-danger') << ' ' if item.outdated?
     result << content_tag(:span, t('items.unconfirmed'), class: 'badge text-bg-danger') << ' ' unless item.email_confirmed_at
