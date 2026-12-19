@@ -1,5 +1,7 @@
 de:
 
+  unsaved_changes: "Du hast ungespeicherte Änderungen. Möchtest du die Seite wirklich verlassen?"
+
   activerecord:
     models:
       offer:

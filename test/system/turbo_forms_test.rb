@@ -15,6 +15,9 @@ class TurboFormsTest < ApplicationSystemTestCase
     assert_field "request_title", with: "Room wanted"
     assert page.evaluate_script("window.formMarker === true")
 
+    dismiss_confirm { find("a.navbar-brand").click }
+    assert_field "request_title", with: "Room wanted"
+
     fill_in "request_description", with: "Looking for a room"
     assert_difference "Request.count", 1 do
       find("#new_request [type=submit]").click

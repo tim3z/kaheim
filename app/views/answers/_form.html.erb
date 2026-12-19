@@ -2,7 +2,7 @@
   <h2><%=t 'helpers.answer' %></h2>
 </div>
 
-<%= bootstrap_form_for answer, layout: :horizontal do |f| %>
+<%= bootstrap_form_for answer, layout: :horizontal, data: unsaved_changes_data do |f| %>
   <%= f.email_field :mail %>
   <%= f.text_area :message %>
   <% unless user_signed_in? && current_user.confirmed? %>

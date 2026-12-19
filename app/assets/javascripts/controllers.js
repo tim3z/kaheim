@@ -2,6 +2,41 @@ const { Application, Controller } = await import(RAILS_ASSET_URL("stimulus.js"))
 
 const application = Application.start()
 
+application.register("unsaved-changes", class extends Controller {
+  static values = { message: String, invalid: Boolean }
+
+  connect() {
+    // A validation error re-renders the form with the user's unsaved input.
+    this.saved = this.invalidValue ? null : this.snapshot()
+  }
+
+  snapshot() {
+    const data = new FormData(this.element)
+    data.delete("authenticity_token")
+    return new URLSearchParams(data).toString()
+  }
+
+  submitting() {
+    this.pending = this.snapshot()
+  }
+
+  submitted(event) {
+    if (event.detail.success) this.saved = this.pending
+  }
+
+  unload(event) {
+    if (this.snapshot() === this.saved) return
+    event.preventDefault()
+    event.returnValue = true
+  }
+
+  visit(event) {
+    if (this.snapshot() !== this.saved && !window.confirm(this.messageValue)) {
+      event.preventDefault()
+    }
+  }
+})
+
 application.register("counter", class extends Controller {
   connect() {
     this.update()
