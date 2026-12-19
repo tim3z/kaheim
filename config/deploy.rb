@@ -35,3 +35,6 @@ set :default_env, { PATH: "/package/host/localhost/nodejs-9/bin:/package/host/lo
 
 # Default value for keep_releases is 5
 set :keep_releases, 20
+
+# Prefer Propshaft during the transition from a shared Sprockets asset directory.
+set :assets_manifests, -> { [release_path.join("public", fetch(:assets_prefix), ".manifest.json")] }

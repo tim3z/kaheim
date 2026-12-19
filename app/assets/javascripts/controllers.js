@@ -1,4 +1,4 @@
-import { Application, Controller } from "<%= asset_path('stimulus.js') %>"
+const { Application, Controller } = await import(RAILS_ASSET_URL("stimulus.js"))
 
 const application = Application.start()
 

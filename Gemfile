@@ -12,14 +12,12 @@ gem 'ostruct', require: false
 
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails'
 gem 'rails', '~> 8.1.0'
-gem 'sprockets-rails'
+gem 'propshaft', '~> 1.1'
 gem 'pg', '~> 1.1'
 gem 'solid_queue', '~> 1.7'
 # Use Puma as the app server
 gem 'puma', '~> 8.2'
 gem 'bootsnap', '~> 1.4'
-# Use Uglifier as compressor for JavaScript assets
-gem 'uglifier', '>= 1.3.0'
 
 gem 'turbo-rails', '~> 2.0'
 gem 'stimulus-rails', '~> 1.3'
@@ -52,13 +50,11 @@ group :development do
   gem 'capistrano-bundler', '~> 2.2'
 end
 
-gem 'dartsass-sprockets', '~> 3.2'
+gem 'dartsass-rails', '~> 0.5'
 # Uberspace has glibc 2.17. Sass Embedded 1.100.0 requires glibc 2.18 on x86_64 Linux.
 gem 'sass-embedded', '1.99.0'
 gem 'bootstrap', '~> 5.3.0'
 gem 'bootstrap_form', '~> 5.6'
-
-gem 'font-awesome-rails', '~> 4.7'
 
 # better links in locales yml.
 gem 'it'

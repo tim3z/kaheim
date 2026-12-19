@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <title><%= (yield(:title) + ' - ' unless yield(:title).blank?).to_s + 'Kaheim' %></title>
   <%= stylesheet_link_tag    'application', media: 'all', 'data-turbo-track': 'reload' %>
-  <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
+  <%= javascript_include_tag 'popper.js', 'bootstrap.min.js', 'vanilla-calendar-pro.js', 'tom-select.js',
+                             'Chart.bundle.js', 'chartkick.js', 'data-turbo-track': 'reload' %>
   <%= javascript_include_tag 'turbo', type: 'module', 'data-turbo-track': 'reload' %>
   <%= javascript_include_tag 'controllers', type: 'module', 'data-turbo-track': 'reload' %>
   <%# Owner confirmation and reactivation links must only run on click. %>

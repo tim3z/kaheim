@@ -1,4 +1,16 @@
 ActiveAdmin.setup do |config|
+  # Propshaft serves ActiveAdmin 3's scripts individually. Load jQuery UI dependencies
+  # in the order required by active_admin/base.js before starting the admin UI.
+  config.clear_javascripts!
+  config.register_javascript 'jquery3.js'
+  %w[
+    version keycode widgets/datepicker widget widgets/controlgroup form-reset-mixin
+    labels widgets/checkboxradio widgets/button widgets/mouse data plugin scroll-parent
+    widgets/draggable disable-selection widgets/resizable focusable position tabbable
+    unique-id widgets/dialog widgets/sortable widgets/tabs
+  ].each { |component| config.register_javascript "jquery-ui/#{component}.js" }
+  config.register_javascript 'jquery_ujs.js'
+  config.register_javascript 'active_admin/base.js'
 
   # == Site Title
   #

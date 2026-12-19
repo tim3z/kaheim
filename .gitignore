@@ -28,3 +28,7 @@ coverage
 # Ignore master key for decrypting credentials and more.
 /config/master.key
 /config/dkim/
+
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/public/assets/

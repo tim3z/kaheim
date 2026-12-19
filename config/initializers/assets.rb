@@ -1,14 +1,8 @@
-# Be sure to restart your server when you modify this file.
+# ActiveAdmin 3 registers its entry points here. Propshaft publishes them automatically.
+Rails.application.config.assets.precompile ||= []
+Rails.application.config.assets.excluded_paths << Rails.root.join('app/assets/stylesheets').to_s
 
-# Version of your assets, change this if you want to expire all your assets.
-Rails.application.config.assets.version = '1.0'
-
-# Add additional assets to the asset load path.
-# Rails.application.config.assets.paths << Emoji.images_path
-# Add Yarn node_modules folder to the asset load path.
-Rails.application.config.assets.paths << Rails.root.join('node_modules')
-
-# Precompile additional assets.
-# application.js, application.css, and all non-JS/CSS in the app/assets
-# folder are already added.
-Rails.application.config.assets.precompile += %w( active_admin.css )
+Rails.application.config.dartsass.builds = {
+  'application.scss' => 'application.css',
+  'active_admin.css.scss' => 'active_admin.css'
+}

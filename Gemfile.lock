@@ -137,12 +137,9 @@ GEM
     connection_pool (3.0.3)
     crass (1.0.10)
     csv (3.3.7)
-    dartsass-sprockets (3.2.1)
-      railties (>= 4.0.0)
-      sassc-embedded (~> 1.80.1)
-      sprockets (> 3.0)
-      sprockets-rails
-      tilt
+    dartsass-rails (0.5.1)
+      railties (>= 6.0.0)
+      sass-embedded (~> 1.63)
     date (3.7.0)
     debug (1.11.2)
       irb (~> 1.10)
@@ -163,8 +160,6 @@ GEM
     exception_notification (5.0.1)
       actionmailer (>= 7.1, < 9)
       activesupport (>= 7.1, < 9)
-    execjs (2.10.2)
-      json (>= 2)
     ffi (1.17.4)
     ffi (1.17.4-aarch64-linux-gnu)
     ffi (1.17.4-aarch64-linux-musl)
@@ -176,8 +171,6 @@ GEM
     ffi (1.17.4-x86_64-darwin)
     ffi (1.17.4-x86_64-linux-gnu)
     ffi (1.17.4-x86_64-linux-musl)
-    font-awesome-rails (4.7.0.9)
-      railties (>= 3.2, < 9.0)
     formtastic (6.0.0)
       actionpack (>= 7.2.0)
     formtastic_i18n (0.7.0)
@@ -337,6 +330,10 @@ GEM
     prism (2.3.0-x86_64-darwin)
     prism (2.3.0-x86_64-linux-gnu)
     prism (2.3.0-x86_64-linux-musl)
+    propshaft (1.3.2)
+      actionpack (>= 7.0.0)
+      activesupport (>= 7.0.0)
+      rack
     public_suffix (7.1.0)
     puma (8.2.0)
       nio4r (~> 2.0)
@@ -434,8 +431,6 @@ GEM
       google-protobuf (~> 4.31)
     sass-embedded (1.99.0-x86_64-linux-musl)
       google-protobuf (~> 4.31)
-    sassc-embedded (1.80.10)
-      sass-embedded (~> 1.80)
     securerandom (0.4.1)
     selenium-webdriver (4.55.0)
       base64 (~> 0.2)
@@ -450,14 +445,6 @@ GEM
       fugit (~> 1.11)
       railties (>= 7.1)
       thor (>= 1.3.1)
-    sprockets (4.4.1)
-      concurrent-ruby (~> 1.1)
-      logger
-      rack (>= 2.2.4, < 4)
-    sprockets-rails (3.5.2)
-      actionpack (>= 6.1)
-      activesupport (>= 6.1)
-      sprockets (>= 3.0.0)
     sshkit (1.25.1)
       base64
       logger
@@ -468,7 +455,6 @@ GEM
     stimulus-rails (1.3.4)
       railties (>= 6.0.0)
     thor (1.5.0)
-    tilt (2.10.0)
     timeout (0.6.1)
     tsort (0.2.0)
     turbo-rails (2.0.11)
@@ -476,8 +462,6 @@ GEM
       railties (>= 6.0.0)
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
-    uglifier (4.2.1)
-      execjs (>= 0.3.0, < 3)
     uri (1.1.3)
     useragent (0.16.11)
     warden (1.2.9)
@@ -526,14 +510,13 @@ DEPENDENCIES
   capybara (~> 3.31)
   chartkick (~> 5.3, >= 5.3.1)
   csv
-  dartsass-sprockets (~> 3.2)
+  dartsass-rails (~> 0.5)
   debug
   devise (~> 5.0, >= 5.0.4)
   dkim (~> 1.0)
   dotenv (~> 3.2)
   drb
   exception_notification (~> 5.0, >= 5.0.1)
-  font-awesome-rails (~> 4.7)
   groupdate (~> 6.8)
   high_voltage (~> 5.0)
   it
@@ -546,6 +529,7 @@ DEPENDENCIES
   nkf
   ostruct
   pg (~> 1.1)
+  propshaft (~> 1.1)
   puma (~> 8.2)
   rack-attack (~> 6.8)
   rails (~> 8.1.0)
@@ -555,10 +539,8 @@ DEPENDENCIES
   selenium-webdriver (~> 4.0)
   simplecov (~> 1.3, >= 1.3.2)
   solid_queue (~> 1.7)
-  sprockets-rails
   stimulus-rails (~> 1.3)
   turbo-rails (~> 2.0)
-  uglifier (>= 1.3.0)
   web-console
 
 RUBY VERSION
