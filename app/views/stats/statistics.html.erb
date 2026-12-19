@@ -20,11 +20,8 @@
 </style>
 
 <h2><%= t('stats.statistics.day_of_year_averages') %></h2>
-<div class="chart">
-  <%= line_chart [{name: Offer.model_name.human(count: 2), data: create_day_of_year_averages(:offers_count)},
-                 {name: Request.model_name.human(count: 2), data: create_day_of_year_averages(:requests_count)}],
-                 discrete: true, round: 0, colors: ["#0b8262", "#770ba5"] %>
-</div>
+<%= tag.div class: "chart", style: "height: 300px",
+            data: { controller: "daily-chart", daily_chart_series_value: day_of_year_series } %>
 
 <h2><%= t('stats.statistics.month_averages') %></h2>
 <div class="chart">

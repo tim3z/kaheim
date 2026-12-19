@@ -144,3 +144,49 @@ application.register("subscription", class extends Controller {
     this.backTarget.hidden = !this.submitTarget.hidden
   }
 })
+
+application.register("daily-chart", class extends Controller {
+  static values = { series: Array }
+
+  connect() {
+    const series = this.seriesValue.flatMap(({ name, color, points }) => {
+      const data = key => points.map(point => [point.date, point[key]])
+      const boundary = { borderWidth: 0, pointHitRadius: 0, order: 1 }
+      const bandColor = color + "26" // 15% opacity
+
+      // Each mean is followed by two invisible boundaries. Fill between them behind the lines.
+      return [
+        { name, color, data: data("mean") },
+        { color, data: data("lower"), points: false, dataset: boundary },
+        {
+          color, data: data("upper"), points: false,
+          dataset: { ...boundary, fill: "-1", backgroundColor: bandColor }
+        }
+      ]
+    })
+
+    this.chart = new Chartkick.LineChart(this.element, series, {
+      discrete: true, round: 0, curve: false,
+      library: {
+        interaction: { mode: "index", intersect: false },
+        plugins: {
+          tooltip: { filter: item => !!item.dataset.label },
+          legend: {
+            labels: { filter: item => !!item.text },
+            onClick(event, { datasetIndex }, { chart }) {
+              const visible = !chart.isDatasetVisible(datasetIndex)
+              for (let i = datasetIndex; i < datasetIndex + 3; i++) {
+                chart.setDatasetVisibility(i, visible)
+              }
+              chart.update()
+            }
+          }
+        }
+      }
+    })
+  }
+
+  disconnect() {
+    this.chart.destroy()
+  }
+})
