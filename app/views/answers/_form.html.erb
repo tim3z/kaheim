@@ -2,13 +2,13 @@
   <h2><%=t 'helpers.answer' %></h2>
 </div>
 
-<%= bootstrap_form_for answer, layout: :horizontal, data: unsaved_changes_data do |f| %>
+<%= bootstrap_form_for answer, layout: :horizontal, label_col: 'col-sm-4 col-md-3', control_col: 'col-sm-8 col-md-9', data: unsaved_changes_data do |f| %>
   <%= f.email_field :mail %>
   <%= f.text_area :message %>
   <% unless user_signed_in? && current_user.confirmed? %>
-    <%= f.form_group label: { text: t('captcha.title') } do %>
-      <%= label_tag(:stupid_captcha, t('captcha.label'), class: 'me-2') %>
-      <%= text_field_tag(:stupid_captcha) %>
+    <%= f.form_group class: 'mb-3 align-items-baseline', add_control_col_class: 'd-flex flex-wrap align-items-baseline gap-2', label: { text: t('captcha.title') } do %>
+      <%= label_tag(:stupid_captcha, t('captcha.label')) %>
+      <%= text_field_tag(:stupid_captcha, nil, size: 12, class: 'flex-grow-1') %>
     <% end %>
   <% end %>
   <%= f.form_group do %>
