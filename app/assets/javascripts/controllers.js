@@ -187,7 +187,15 @@ application.register("owner", class extends Controller {
 })
 
 application.register("details", class extends Controller {
-  static targets = ["panel"]
+  static targets = ["panel", "title"]
+
+  revealTitle() {
+    const { top, bottom } = this.titleTarget.getBoundingClientRect()
+    const navbarBottom = document.querySelector(".navbar.fixed-top")?.getBoundingClientRect().bottom ?? 0
+    if (top < navbarBottom || bottom > window.innerHeight) {
+      window.scrollBy({ top: top - navbarBottom })
+    }
+  }
 
   ownerUrl({ ownerKey, ownerPath }) {
     const token = ownerKey && localStorage.getItem(ownerKey)

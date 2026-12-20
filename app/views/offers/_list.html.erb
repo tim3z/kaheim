@@ -7,7 +7,7 @@
     <fieldset data-controller="details" class="item sort-item" data-rent="<%= offer.rent %>" data-size="<%= offer.size %>" data-from-date="<%= offer.from_date.to_time.to_i %>" data-updated-at="<%= offer.updated_at.to_i %>">
       <%= badges_for offer %>
 
-      <div class="title">
+      <div class="title" data-details-target="title">
         <strong><%= listing_title_link offer %></strong>
       </div>
 
@@ -52,7 +52,9 @@
       </table>
 
       <div class="description">
-        <div class="collapse" data-details-target="panel"><%= auto_link simple_format(offer.description) %></div>
+        <div class="collapse" data-details-target="panel" data-action="hide.bs.collapse->details#revealTitle">
+          <%= auto_link simple_format(offer.description) %>
+        </div>
       </div>
 
       <div class="contact">

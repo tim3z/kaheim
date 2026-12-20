@@ -7,7 +7,7 @@
 <fieldset data-controller="details" class="item">
   <%= badges_for request %>
 
-  <div class="title">
+  <div class="title" data-details-target="title">
     <strong><%= listing_title_link request %></strong>
   </div>
 
@@ -30,7 +30,9 @@
   </table>
 
   <div class="description">
-    <div class="collapse" data-details-target="panel"><%= auto_link simple_format(request.description) %></div>
+    <div class="collapse" data-details-target="panel" data-action="hide.bs.collapse->details#revealTitle">
+      <%= auto_link simple_format(request.description) %>
+    </div>
   </div>
 
   <div class="contact">
