@@ -179,10 +179,33 @@ application.register("sort", class extends Controller {
   }
 })
 
+// Migrate a previously saved owner key only when its listing is opened.
 application.register("owner", class extends Controller {
-  connect() {
-    const token = new URLSearchParams(location.search).get("token")
-    if (token) localStorage.setItem(this.element.dataset.ownerKey, token)
+  async connect() {
+    const { ownerKey, ownerPath } = this.element.dataset
+    try {
+      const token = localStorage.getItem(ownerKey)
+      if (!token) return
+
+      // Opening the email link directly has already set the cookie.
+      if (!ownerPath) return localStorage.removeItem(ownerKey)
+
+      const response = await fetch(ownerPath, {
+        method: "POST",
+        mode: "same-origin",
+        redirect: "error",
+        headers: { "X-CSRF-Token": document.querySelector('meta[name="csrf-token"]').content },
+        body: new URLSearchParams({ token })
+      })
+      if (response.status !== 204) return
+      localStorage.removeItem(ownerKey)
+    } catch (error) {
+      // Keep the old key if storage is blocked or the request fails.
+      if (error.name === "SecurityError" || error instanceof TypeError) return
+      throw error
+    }
+
+    if (this.element.isConnected) Turbo.visit(location.href, { action: "replace" })
   }
 })
 
@@ -197,33 +220,7 @@ application.register("details", class extends Controller {
     }
   }
 
-  ownerUrl({ ownerKey, ownerPath }) {
-    const token = ownerKey && localStorage.getItem(ownerKey)
-    if (!token) return
-
-    const url = new URL(ownerPath, location.origin)
-    url.searchParams.set("token", token)
-    return url
-  }
-
-  openTitle(event) {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-
-    const url = this.ownerUrl(event.currentTarget.dataset)
-    if (!url) return
-
-    event.preventDefault()
-    Turbo.visit(url)
-  }
-
   toggle(event) {
-    const url = this.ownerUrl(this.element.dataset)
-    if (url) {
-      url.hash = "edit-item"
-      Turbo.visit(url)
-      return
-    }
-
     const panel = this.panelTarget
     if (panel.classList.contains("collapsing")) return
     event.currentTarget.setAttribute("aria-expanded", !panel.classList.contains("show"))

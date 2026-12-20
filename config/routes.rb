@@ -21,7 +21,7 @@ Rails.application.routes.draw do
 
     member do
       put :toggle_active
-      get :owner_show
+      match :owner_show, via: [:get, :post]
       post :request_owner_link
     end
   end
@@ -31,7 +31,7 @@ Rails.application.routes.draw do
 
     member do
       put :toggle_active
-      get :owner_show
+      match :owner_show, via: [:get, :post]
       post :request_owner_link
     end
   end

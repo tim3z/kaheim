@@ -23,13 +23,20 @@ class ListingsTest < ApplicationSystemTestCase
     visit owner_show_offer_path(offer, token: offer.owner_show_token)
     find("a.navbar-brand").click
     click_link offer.title, href: offer_path(offer)
-    assert_current_path owner_show_offer_path(offer), ignore_query: true
+    assert_current_path offer_path(offer)
     assert_selector "#edit-item"
 
     visit requests_path
     request = requests(:need_room)
     click_link request.title, href: request_path(request)
     assert_current_path request_path(request)
+    assert_selector '#reply'
+
+    page.execute_script("localStorage.setItem(arguments[0], arguments[1])", "request-#{request.id}", request.owner_show_token)
+    refresh
+    assert_selector "#edit-item"
+    assert_current_path request_path(request)
+    assert_nil page.evaluate_script("localStorage.getItem('request-#{request.id}')")
   end
 
   test "subscription controls are scoped to each listing type" do

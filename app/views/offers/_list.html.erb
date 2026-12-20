@@ -8,7 +8,7 @@
       <%= badges_for offer %>
 
       <div class="title" data-details-target="title">
-        <strong><%= listing_title_link offer %></strong>
+        <strong><%= link_to offer.title, offer %></strong>
       </div>
 
       <table class="offer-specifics">
@@ -64,7 +64,7 @@
         </button>
 
         <div class="inline-button answer">
-          <%= link_to offer_path(offer, anchor: 'reply') do %>
+          <%= link_to offer_path(offer, reply: 1, anchor: 'reply') do %>
             <%= t("helpers.answer") %>
           <% end %>
         </div>

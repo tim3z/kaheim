@@ -11,6 +11,7 @@
   <%# Owner confirmation and reactivation links must only run on click. %>
   <meta name="turbo-prefetch" content="false">
   <%= favicon_link_tag 'logo-inverted.png' %>
+  <%= turbo_exempts_page_from_cache_tag if response.cache_control[:no_store] %>
   <%= csrf_meta_tags %>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>

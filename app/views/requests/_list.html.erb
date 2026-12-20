@@ -8,7 +8,7 @@
   <%= badges_for request %>
 
   <div class="title" data-details-target="title">
-    <strong><%= listing_title_link request %></strong>
+    <strong><%= link_to request.title, request %></strong>
   </div>
 
   <table class="request-specifics">
@@ -42,7 +42,7 @@
     </button>
 
     <div class="inline-button answer">
-      <%= link_to request_path(request, anchor: 'reply') do %>
+      <%= link_to request_path(request, reply: 1, anchor: 'reply') do %>
         <%= t("helpers.answer") %>
       <% end %>
     </div>

@@ -14,6 +14,8 @@ class ApplicationController < ActionController::Base
   end
 
   def store_location
+    return if params.key?(:token)
+
     if request.path != new_user_session_path &&
       request.path != new_user_registration_path &&
       request.path != new_user_password_path &&
@@ -48,13 +50,4 @@ class ApplicationController < ActionController::Base
     (params[:stupid_captcha].downcase.include?("jesu") || params[:stupid_captcha].downcase.include?("christ")) &&
       params[:stupid_captcha].length < 20
   end
-
-  def owner_show_item_path(item)
-    if item.is_a?(Offer)
-      owner_show_offer_path(item, token: item.owner_show_token)
-    elsif item.is_a?(Request)
-      owner_show_request_path(item, token: item.owner_show_token)
-    end
-  end
-
 end

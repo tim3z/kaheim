@@ -1,23 +1,22 @@
 class RequestsController < ApplicationController
-  before_action :set_editable_request, only: [:edit, :update, :destroy, :toggle_active, :owner_show]
+  include OwnerAccess
+
+  before_action :no_store, only: [:show, :owner_show, :edit, :update, :toggle_active, :destroy]
+  before_action :set_editable_request, only: [:edit, :update, :destroy, :toggle_active]
 
   def index
     @requests = Request.visible_for(current_user, Request).order(Arel.sql('from_date IS NOT NULL, from_date ASC'), updated_at: :desc)
   end
 
   def show
-    @request = Request.visible_for(current_user, Request).find_by(id: params[:id])
-    unless @request
-      redirect_to root_path, flash: { error: t('items.no_access') }
-    end
+    @request = listing_for_display(Request)
+    return redirect_to root_path, flash: { error: t('items.no_access') } unless @request
+
+    render :owner_show if owner_view?
   end
 
   def owner_show
-    if @request.confirm_and_notify_subscribers!
-      flash.now[:notice] = tm('helpers.email_verified', @request)
-    end
-
-    render :owner_show
+    open_owner_link(Request)
   end
 
   def new
@@ -48,20 +47,22 @@ class RequestsController < ApplicationController
 
   def update
     if @request.update(request_params.except(:email))
-      redirect_to owner_show_request_path(@request, token: @request.owner_show_token), status: :see_other, notice: tm('helpers.update_success', @request)
+      remember_owner(@request)
+      redirect_to @request, status: :see_other, notice: tm('helpers.update_success', @request)
     else
       render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
-    @request.destroy
+    destroy_owned_item(@request)
     redirect_to requests_url, status: :see_other
   end
 
   def toggle_active
     if @request.toggle!(:is_public)
-      redirect_to owner_show_request_path(@request, token: @request.owner_show_token), status: :see_other, notice: tm("helpers.#{@request.is_public? ? 'make_public_success' : 'hide_success'}", @request)
+      remember_owner(@request)
+      redirect_to @request, status: :see_other, notice: tm("helpers.#{@request.is_public? ? 'make_public_success' : 'hide_success'}", @request)
     else
       render :show, status: :unprocessable_content
     end
@@ -75,8 +76,7 @@ class RequestsController < ApplicationController
 
   private
     def set_editable_request
-      @request = GlobalID::Locator.locate_signed(params[:token], for: :owner)
-      redirect_to root_path, status: :see_other, flash: { error: t('requests.invalid_token')} unless @request
+      @request = editable_item(Request)
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

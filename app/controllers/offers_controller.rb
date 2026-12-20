@@ -1,23 +1,22 @@
 class OffersController < ApplicationController
-  before_action :set_editable_offer, only: [:edit, :update, :destroy, :toggle_active, :owner_show]
+  include OwnerAccess
+
+  before_action :no_store, only: [:show, :owner_show, :edit, :update, :toggle_active, :destroy]
+  before_action :set_editable_offer, only: [:edit, :update, :destroy, :toggle_active]
 
   def index
     @offers = Offer.visible_for(current_user, Offer).order(from_date: :asc, updated_at: :desc)
   end
 
   def show
-    @offer = Offer.visible_for(current_user, Offer).find_by(id: params[:id])
-    unless @offer
-      redirect_to root_path, flash: { error: t('items.no_access') }
-    end
+    @offer = listing_for_display(Offer)
+    return redirect_to root_path, flash: { error: t('items.no_access') } unless @offer
+
+    render :owner_show if owner_view?
   end
 
   def owner_show
-    if @offer.confirm_and_notify_subscribers!
-      flash.now[:notice] = tm('helpers.email_verified', @offer)
-    end
-
-    render :owner_show
+    open_owner_link(Offer)
   end
 
   def new
@@ -48,20 +47,22 @@ class OffersController < ApplicationController
 
   def update
     if @offer.update(offer_params.except(:email))
-      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), status: :see_other, notice: tm('helpers.update_success', @offer)
+      remember_owner(@offer)
+      redirect_to @offer, status: :see_other, notice: tm('helpers.update_success', @offer)
     else
       render :edit, status: :unprocessable_content
     end
   end
 
   def destroy
-    @offer.destroy
+    destroy_owned_item(@offer)
     redirect_to offers_url, status: :see_other
   end
 
   def toggle_active
     if @offer.toggle!(:is_public)
-      redirect_to owner_show_offer_path(@offer, token: @offer.owner_show_token), status: :see_other, notice: tm("helpers.#{@offer.is_public? ? 'make_public_success' : 'hide_success'}", @offer)
+      remember_owner(@offer)
+      redirect_to @offer, status: :see_other, notice: tm("helpers.#{@offer.is_public? ? 'make_public_success' : 'hide_success'}", @offer)
     else
       render :show, status: :unprocessable_content
     end
@@ -75,8 +76,7 @@ class OffersController < ApplicationController
 
   private
     def set_editable_offer
-      @offer = GlobalID::Locator.locate_signed(params[:token], for: :owner)
-      redirect_to root_path, status: :see_other, flash: { error: t('offers.invalid_token')} unless @offer
+      @offer = editable_item(Offer)
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.
