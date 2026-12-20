@@ -6,7 +6,7 @@
   <%= f.email_field :mail %>
   <%= f.text_area :message %>
   <% unless user_signed_in? && current_user.confirmed? %>
-    <%= f.form_group label: { text: 'Captcha' } do %>
+    <%= f.form_group label: { text: t('captcha.title') } do %>
       <%= label_tag(:stupid_captcha, t('captcha.label'), class: 'me-2') %>
       <%= text_field_tag(:stupid_captcha) %>
     <% end %>

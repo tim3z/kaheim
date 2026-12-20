@@ -225,6 +225,7 @@ de:
     bad_token: "Ungültiges Token. Möglicherweise wurde der Eintrag schon wieder aktiviert."
 
   captcha:
+    title: Sicherheitsabfrage
     label: "Wessen Auferstehung feiern wir an Ostern?"
     errors:
       verification_failed: "Die eingegebenen Zeichen stimmen nicht mit der Sicherheitsabfrage überein. Bitte versuche es nochmal."
