@@ -18,6 +18,7 @@ Rails.application.routes.draw do
 
   resources :offers do
     get :created, on: :collection
+    resources :answers, only: :create
 
     member do
       put :toggle_active
@@ -28,6 +29,7 @@ Rails.application.routes.draw do
 
   resources :requests do
     get :created, on: :collection
+    resources :answers, only: :create
 
     member do
       put :toggle_active
@@ -36,7 +38,8 @@ Rails.application.routes.draw do
     end
   end
 
-  resources :answers, only: [:create]
+  # Accept forms opened before replies moved under the listing URL.
+  resources :answers, only: :create
 
   root to: 'welcome#index'
 end

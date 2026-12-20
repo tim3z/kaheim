@@ -1,4 +1,10 @@
 module ApplicationHelper
+  def language_path(locale)
+    return url_for(locale: locale) unless @reply_item
+
+    polymorphic_path(@reply_item, locale: locale, reply: 1, anchor: 'reply')
+  end
+
   def unsaved_changes_data
     {
       controller: "unsaved-changes",

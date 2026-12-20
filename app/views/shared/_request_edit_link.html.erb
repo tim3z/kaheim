@@ -6,7 +6,7 @@
     <% end %>
   </div>
 <% else %>
-  <% if action_name == 'show' && params[:reply] != '1' %>
+  <% if action_name == 'show' %>
     <div data-controller="owner" data-owner-key="<%= item.model_name.param_key %>-<%= item.id %>"
          data-owner-path="<%= polymorphic_path(item, action: :owner_show) %>"></div>
   <% end %>

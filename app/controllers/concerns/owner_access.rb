@@ -16,14 +16,16 @@ module OwnerAccess
     cookies.delete(:kaheim_owner, path: path) if item.destroy
   end
 
-  def owner_access?(model)
-    cookies.encrypted[:kaheim_owner] == [model.name, params[:id]]
+  def owner_access?(model, id = params[:id])
+    cookies.encrypted[:kaheim_owner] == [model.name, id]
   end
 
   def listing_for_display(model)
     @owner = owner_access?(model)
     scope = owner_view? ? model : model.visible_for(current_user, model)
-    scope.find_by(id: params[:id])
+    item = scope.find_by(id: params[:id])
+    @reply_item = item if params[:reply] == "1"
+    item
   end
 
   def owner_view?

@@ -48,11 +48,11 @@
         <ul class="navbar-nav ms-auto align-items-md-center">
           <li class="nav-item">
             <% if I18n.locale == :de %>
-              <%= link_to url_for(locale: :en), class: 'nav-link locale_img' do %>
+              <%= link_to language_path(:en), class: 'nav-link locale_img' do %>
                 <%= image_tag 'de.png', alt: t('helpers.switch_to_english') %>
               <% end %>
             <% else %>
-              <%= link_to url_for(locale: :de), class: 'nav-link locale_img' do %>
+              <%= link_to language_path(:de), class: 'nav-link locale_img' do %>
                 <%= image_tag 'en.png', alt: t('helpers.switch_to_german') %>
               <% end %>
             <% end %>

@@ -2,7 +2,7 @@
   <h2><%=t 'helpers.answer' %></h2>
 </div>
 
-<%= bootstrap_form_for answer, layout: :horizontal, label_col: 'col-sm-4 col-md-3', control_col: 'col-sm-8 col-md-9', data: unsaved_changes_data do |f| %>
+<%= bootstrap_form_for [answer.item, answer], layout: :horizontal, label_col: 'col-sm-4 col-md-3', control_col: 'col-sm-8 col-md-9', data: unsaved_changes_data do |f| %>
   <%= f.email_field :mail %>
   <%= f.text_area :message %>
   <% unless user_signed_in? && current_user.confirmed? %>
@@ -14,7 +14,4 @@
   <%= f.form_group do %>
     <%= f.primary t('helpers.links.send') %>
   <% end %>
-
-  <%= f.hidden_field :item_type %>
-  <%= f.hidden_field :item_id %>
 <% end %>
